@@ -1,4 +1,4 @@
-# FP-PWEB-08 — SIKAP
+# FP-PWEB-08 SISTEM INFORMASI KERJA PRAKTIK
 
 ### Anggota:
 | Nama | NRP |
@@ -9,22 +9,3 @@
 | Khalifa Suryadinata | 5027251104 |
 
 
----
-
-**Sistem Informasi Kerja Praktik** — pendaftaran dan monitoring Kerja Praktik lewat perusahaan mitra departemen.
-
-
-
-
-Final Project Pemrograman Web · Kelompok 08
-
-
-## Isi README (akan dilengkapi)
-
-- [ ] Analisis masalah & hasil wawancara
-- [ ] Alur status pendaftaran
-- [ ] ERD
-- [ ] Cara menjalankan aplikasi
-- [ ] Kontribusi setiap anggota
-- [ ] Tangkapan layar
-- [ ] Bukti skenario uji
