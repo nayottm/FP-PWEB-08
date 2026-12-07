@@ -8,5 +8,3 @@
 | Anargya Shafa Setyadi Putra | 5027251081 |
 | Khalifa Suryadinata | 5027251104 |
 
-test
-test
