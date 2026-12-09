@@ -1,0 +1,1517 @@
+[
+  {
+    "id": 1,
+    "mahasiswaId": 12,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-10-01T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 1,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 2,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 1,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-01T03:00:00.000Z",
+        "userId": 12
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "mahasiswaId": 13,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-10-03T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 3,
+        "mitraId": 3,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 4,
+        "mitraId": 1,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 2,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-03T03:00:00.000Z",
+        "userId": 13
+      },
+      {
+        "id": 3,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-04T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "mahasiswaId": 14,
+    "status": "DITERIMA",
+    "createdAt": "2026-10-05T03:00:00.000Z",
+    "mitraDiterimaId": 1,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 5,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 6,
+        "mitraId": 4,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 4,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-05T03:00:00.000Z",
+        "userId": 14
+      },
+      {
+        "id": 5,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-06T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 6,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di PT Nusantara Digital",
+        "createdAt": "2026-10-08T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "mahasiswaId": 15,
+    "status": "BERJALAN",
+    "createdAt": "2026-10-07T03:00:00.000Z",
+    "mitraDiterimaId": 4,
+    "dosenId": 3,
+    "tglMulai": "2026-11-04T03:00:00.000Z",
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 7,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      }
+    ],
+    "logbook": [
+      {
+        "id": 1,
+        "mingguKe": 1,
+        "kegiatan": "Kegiatan minggu ke-1",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-10-18T03:00:00.000Z"
+      },
+      {
+        "id": 2,
+        "mingguKe": 2,
+        "kegiatan": "Kegiatan minggu ke-2",
+        "status": "MENUNGGU",
+        "catatanDosen": null,
+        "createdAt": "2026-10-25T03:00:00.000Z"
+      }
+    ],
+    "log": [
+      {
+        "id": 7,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-07T03:00:00.000Z",
+        "userId": 15
+      },
+      {
+        "id": 8,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-08T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 9,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di Lintas Awan",
+        "createdAt": "2026-10-10T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 10,
+        "aksi": "MULAI",
+        "statusDari": "DITERIMA",
+        "statusKe": "BERJALAN",
+        "keterangan": null,
+        "createdAt": "2026-10-11T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "mahasiswaId": 16,
+    "status": "SELESAI",
+    "createdAt": "2026-10-09T03:00:00.000Z",
+    "mitraDiterimaId": 2,
+    "dosenId": 2,
+    "tglMulai": "2026-11-05T03:00:00.000Z",
+    "nilaiAkhir": 84,
+    "pilihan": [
+      {
+        "id": 8,
+        "mitraId": 2,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 9,
+        "mitraId": 1,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      },
+      {
+        "id": 10,
+        "mitraId": 4,
+        "prioritas": 3,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [
+      {
+        "id": 3,
+        "mingguKe": 1,
+        "kegiatan": "Kegiatan minggu ke-1",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-10-20T03:00:00.000Z"
+      },
+      {
+        "id": 4,
+        "mingguKe": 2,
+        "kegiatan": "Kegiatan minggu ke-2",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-10-27T03:00:00.000Z"
+      },
+      {
+        "id": 5,
+        "mingguKe": 3,
+        "kegiatan": "Kegiatan minggu ke-3",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-03T03:00:00.000Z"
+      },
+      {
+        "id": 6,
+        "mingguKe": 4,
+        "kegiatan": "Kegiatan minggu ke-4",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-10T03:00:00.000Z"
+      },
+      {
+        "id": 7,
+        "mingguKe": 5,
+        "kegiatan": "Kegiatan minggu ke-5",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-17T03:00:00.000Z"
+      },
+      {
+        "id": 8,
+        "mingguKe": 6,
+        "kegiatan": "Kegiatan minggu ke-6",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-24T03:00:00.000Z"
+      },
+      {
+        "id": 9,
+        "mingguKe": 7,
+        "kegiatan": "Kegiatan minggu ke-7",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-01T03:00:00.000Z"
+      },
+      {
+        "id": 10,
+        "mingguKe": 8,
+        "kegiatan": "Kegiatan minggu ke-8",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-08T03:00:00.000Z"
+      }
+    ],
+    "log": [
+      {
+        "id": 11,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-09T03:00:00.000Z",
+        "userId": 16
+      },
+      {
+        "id": 12,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-10T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 13,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di CV Kode Kreatif",
+        "createdAt": "2026-10-12T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 14,
+        "aksi": "MULAI",
+        "statusDari": "DITERIMA",
+        "statusKe": "BERJALAN",
+        "keterangan": null,
+        "createdAt": "2026-10-13T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 15,
+        "aksi": "SELESAI",
+        "statusDari": "BERJALAN",
+        "statusKe": "SELESAI",
+        "keterangan": null,
+        "createdAt": "2026-12-18T03:00:00.000Z",
+        "userId": 2
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "mahasiswaId": 17,
+    "status": "DITOLAK",
+    "createdAt": "2026-10-11T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 11,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "GUGUR"
+      },
+      {
+        "id": 12,
+        "mitraId": 3,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 16,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-11T03:00:00.000Z",
+        "userId": 17
+      },
+      {
+        "id": 17,
+        "aksi": "TOLAK",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DITOLAK",
+        "keterangan": "Berkas transkrip belum lengkap",
+        "createdAt": "2026-10-12T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "mahasiswaId": 18,
+    "status": "DIBATALKAN",
+    "createdAt": "2026-10-13T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 13,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "GUGUR"
+      },
+      {
+        "id": 14,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 18,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-13T03:00:00.000Z",
+        "userId": 18
+      },
+      {
+        "id": 19,
+        "aksi": "BATAL",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIBATALKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-14T03:00:00.000Z",
+        "userId": 18
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "mahasiswaId": 19,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-10-15T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 15,
+        "mitraId": 2,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 20,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-15T03:00:00.000Z",
+        "userId": 19
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "mahasiswaId": 20,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-10-17T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 16,
+        "mitraId": 2,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 17,
+        "mitraId": 4,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 18,
+        "mitraId": 1,
+        "prioritas": 3,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 21,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-17T03:00:00.000Z",
+        "userId": 20
+      },
+      {
+        "id": 22,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-18T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "mahasiswaId": 21,
+    "status": "DITERIMA",
+    "createdAt": "2026-10-19T03:00:00.000Z",
+    "mitraDiterimaId": 4,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 19,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 20,
+        "mitraId": 1,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 23,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-19T03:00:00.000Z",
+        "userId": 21
+      },
+      {
+        "id": 24,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-20T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 25,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di Lintas Awan",
+        "createdAt": "2026-10-22T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "mahasiswaId": 22,
+    "status": "BERJALAN",
+    "createdAt": "2026-10-21T03:00:00.000Z",
+    "mitraDiterimaId": 1,
+    "dosenId": 2,
+    "tglMulai": "2026-11-01T03:00:00.000Z",
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 21,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      }
+    ],
+    "logbook": [
+      {
+        "id": 11,
+        "mingguKe": 1,
+        "kegiatan": "Kegiatan minggu ke-1",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-01T03:00:00.000Z"
+      },
+      {
+        "id": 12,
+        "mingguKe": 2,
+        "kegiatan": "Kegiatan minggu ke-2",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-08T03:00:00.000Z"
+      },
+      {
+        "id": 13,
+        "mingguKe": 3,
+        "kegiatan": "Kegiatan minggu ke-3",
+        "status": "MENUNGGU",
+        "catatanDosen": null,
+        "createdAt": "2026-11-15T03:00:00.000Z"
+      }
+    ],
+    "log": [
+      {
+        "id": 26,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-21T03:00:00.000Z",
+        "userId": 22
+      },
+      {
+        "id": 27,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-22T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 28,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di PT Nusantara Digital",
+        "createdAt": "2026-10-24T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 29,
+        "aksi": "MULAI",
+        "statusDari": "DITERIMA",
+        "statusKe": "BERJALAN",
+        "keterangan": null,
+        "createdAt": "2026-10-25T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "mahasiswaId": 23,
+    "status": "SELESAI",
+    "createdAt": "2026-10-23T03:00:00.000Z",
+    "mitraDiterimaId": 4,
+    "dosenId": 3,
+    "tglMulai": "2026-11-02T03:00:00.000Z",
+    "nilaiAkhir": 91,
+    "pilihan": [
+      {
+        "id": 22,
+        "mitraId": 3,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "GUGUR"
+      },
+      {
+        "id": 23,
+        "mitraId": 4,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "DITERIMA"
+      }
+    ],
+    "logbook": [
+      {
+        "id": 14,
+        "mingguKe": 1,
+        "kegiatan": "Kegiatan minggu ke-1",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-03T03:00:00.000Z"
+      },
+      {
+        "id": 15,
+        "mingguKe": 2,
+        "kegiatan": "Kegiatan minggu ke-2",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-10T03:00:00.000Z"
+      },
+      {
+        "id": 16,
+        "mingguKe": 3,
+        "kegiatan": "Kegiatan minggu ke-3",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-17T03:00:00.000Z"
+      },
+      {
+        "id": 17,
+        "mingguKe": 4,
+        "kegiatan": "Kegiatan minggu ke-4",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-24T03:00:00.000Z"
+      },
+      {
+        "id": 18,
+        "mingguKe": 5,
+        "kegiatan": "Kegiatan minggu ke-5",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-01T03:00:00.000Z"
+      },
+      {
+        "id": 19,
+        "mingguKe": 6,
+        "kegiatan": "Kegiatan minggu ke-6",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-08T03:00:00.000Z"
+      },
+      {
+        "id": 20,
+        "mingguKe": 7,
+        "kegiatan": "Kegiatan minggu ke-7",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-15T03:00:00.000Z"
+      },
+      {
+        "id": 21,
+        "mingguKe": 8,
+        "kegiatan": "Kegiatan minggu ke-8",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-12-22T03:00:00.000Z"
+      }
+    ],
+    "log": [
+      {
+        "id": 30,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-23T03:00:00.000Z",
+        "userId": 23
+      },
+      {
+        "id": 31,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-24T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 32,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di Lintas Awan",
+        "createdAt": "2026-10-26T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 33,
+        "aksi": "MULAI",
+        "statusDari": "DITERIMA",
+        "statusKe": "BERJALAN",
+        "keterangan": null,
+        "createdAt": "2026-10-27T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 34,
+        "aksi": "SELESAI",
+        "statusDari": "BERJALAN",
+        "statusKe": "SELESAI",
+        "keterangan": null,
+        "createdAt": "2027-01-01T03:00:00.000Z",
+        "userId": 3
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "mahasiswaId": 24,
+    "status": "DITOLAK",
+    "createdAt": "2026-10-25T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 24,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITOLAK"
+      },
+      {
+        "id": 25,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "DITOLAK"
+      },
+      {
+        "id": 26,
+        "mitraId": 3,
+        "prioritas": 3,
+        "posisi": null,
+        "status": "DITOLAK"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 35,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-25T03:00:00.000Z",
+        "userId": 24
+      },
+      {
+        "id": 36,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-26T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 37,
+        "aksi": "TOLAK_MITRA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": "Ditolak PT Nusantara Digital",
+        "createdAt": "2026-10-27T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 38,
+        "aksi": "TOLAK_MITRA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": "Ditolak CV Kode Kreatif",
+        "createdAt": "2026-10-27T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 39,
+        "aksi": "TOLAK_MITRA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITOLAK",
+        "keterangan": "Ditolak PT Data Samudra",
+        "createdAt": "2026-10-27T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "mahasiswaId": 25,
+    "status": "DIBATALKAN",
+    "createdAt": "2026-10-27T03:00:00.000Z",
+    "mitraDiterimaId": 2,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 27,
+        "mitraId": 2,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 28,
+        "mitraId": 3,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 40,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-27T03:00:00.000Z",
+        "userId": 25
+      },
+      {
+        "id": 41,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-10-28T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 42,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di CV Kode Kreatif",
+        "createdAt": "2026-10-30T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 43,
+        "aksi": "BATALKAN_PENEMPATAN",
+        "statusDari": "DITERIMA",
+        "statusKe": "DIBATALKAN",
+        "keterangan": "Mahasiswa mengundurkan diri",
+        "createdAt": "2026-11-01T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "mahasiswaId": 26,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-10-29T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 29,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 30,
+        "mitraId": 3,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 44,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-29T03:00:00.000Z",
+        "userId": 26
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "mahasiswaId": 27,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-10-31T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 31,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 32,
+        "mitraId": 4,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 45,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-10-31T03:00:00.000Z",
+        "userId": 27
+      },
+      {
+        "id": 46,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-01T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "mahasiswaId": 28,
+    "status": "DITERIMA",
+    "createdAt": "2026-11-02T03:00:00.000Z",
+    "mitraDiterimaId": 4,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 33,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 34,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 47,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-02T03:00:00.000Z",
+        "userId": 28
+      },
+      {
+        "id": 48,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-03T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 49,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di Lintas Awan",
+        "createdAt": "2026-11-05T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "mahasiswaId": 29,
+    "status": "BERJALAN",
+    "createdAt": "2026-11-04T03:00:00.000Z",
+    "mitraDiterimaId": 1,
+    "dosenId": 3,
+    "tglMulai": "2026-11-08T03:00:00.000Z",
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 35,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      },
+      {
+        "id": 36,
+        "mitraId": 3,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "GUGUR"
+      }
+    ],
+    "logbook": [
+      {
+        "id": 22,
+        "mingguKe": 1,
+        "kegiatan": "Kegiatan minggu ke-1",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-15T03:00:00.000Z"
+      },
+      {
+        "id": 23,
+        "mingguKe": 2,
+        "kegiatan": "Kegiatan minggu ke-2",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-22T03:00:00.000Z"
+      },
+      {
+        "id": 24,
+        "mingguKe": 3,
+        "kegiatan": "Kegiatan minggu ke-3",
+        "status": "DISETUJUI",
+        "catatanDosen": null,
+        "createdAt": "2026-11-29T03:00:00.000Z"
+      },
+      {
+        "id": 25,
+        "mingguKe": 4,
+        "kegiatan": "Kegiatan minggu ke-4",
+        "status": "MENUNGGU",
+        "catatanDosen": null,
+        "createdAt": "2026-12-06T03:00:00.000Z"
+      }
+    ],
+    "log": [
+      {
+        "id": 50,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-04T03:00:00.000Z",
+        "userId": 29
+      },
+      {
+        "id": 51,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-05T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 52,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di PT Nusantara Digital",
+        "createdAt": "2026-11-07T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 53,
+        "aksi": "MULAI",
+        "statusDari": "DITERIMA",
+        "statusKe": "BERJALAN",
+        "keterangan": null,
+        "createdAt": "2026-11-08T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "mahasiswaId": 30,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-11-06T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 37,
+        "mitraId": 3,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 54,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-06T03:00:00.000Z",
+        "userId": 30
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "mahasiswaId": 31,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-11-08T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 38,
+        "mitraId": 2,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 39,
+        "mitraId": 1,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 55,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-08T03:00:00.000Z",
+        "userId": 31
+      },
+      {
+        "id": 56,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-09T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "mahasiswaId": 32,
+    "status": "DITERIMA",
+    "createdAt": "2026-11-10T03:00:00.000Z",
+    "mitraDiterimaId": 4,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 40,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "DITERIMA"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 57,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-10T03:00:00.000Z",
+        "userId": 32
+      },
+      {
+        "id": 58,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-11T03:00:00.000Z",
+        "userId": 1
+      },
+      {
+        "id": 59,
+        "aksi": "TERIMA",
+        "statusDari": "DIVERIFIKASI",
+        "statusKe": "DITERIMA",
+        "keterangan": "Diterima di Lintas Awan",
+        "createdAt": "2026-11-13T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "mahasiswaId": 33,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-11-12T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 41,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 42,
+        "mitraId": 4,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 43,
+        "mitraId": 2,
+        "prioritas": 3,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 60,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-12T03:00:00.000Z",
+        "userId": 33
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "mahasiswaId": 34,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-11-14T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 44,
+        "mitraId": 4,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 45,
+        "mitraId": 3,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 46,
+        "mitraId": 1,
+        "prioritas": 3,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 61,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-14T03:00:00.000Z",
+        "userId": 34
+      },
+      {
+        "id": 62,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-15T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "mahasiswaId": 35,
+    "status": "DIAJUKAN",
+    "createdAt": "2026-11-16T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 47,
+        "mitraId": 3,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 48,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 63,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-16T03:00:00.000Z",
+        "userId": 35
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "mahasiswaId": 36,
+    "status": "DIVERIFIKASI",
+    "createdAt": "2026-11-18T03:00:00.000Z",
+    "mitraDiterimaId": null,
+    "dosenId": null,
+    "tglMulai": null,
+    "nilaiAkhir": null,
+    "pilihan": [
+      {
+        "id": 49,
+        "mitraId": 1,
+        "prioritas": 1,
+        "posisi": null,
+        "status": "MENUNGGU"
+      },
+      {
+        "id": 50,
+        "mitraId": 2,
+        "prioritas": 2,
+        "posisi": null,
+        "status": "MENUNGGU"
+      }
+    ],
+    "logbook": [],
+    "log": [
+      {
+        "id": 64,
+        "aksi": "DIBUAT",
+        "statusDari": null,
+        "statusKe": "DIAJUKAN",
+        "keterangan": null,
+        "createdAt": "2026-11-18T03:00:00.000Z",
+        "userId": 36
+      },
+      {
+        "id": 65,
+        "aksi": "VERIFIKASI",
+        "statusDari": "DIAJUKAN",
+        "statusKe": "DIVERIFIKASI",
+        "keterangan": null,
+        "createdAt": "2026-11-19T03:00:00.000Z",
+        "userId": 1
+      }
+    ]
+  }
+]
