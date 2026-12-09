@@ -1,0 +1,205 @@
+[
+  {
+    "id": 1,
+    "nama": "Rina Wulandari",
+    "email": "koordinator@sikap.test",
+    "role": "KOORDINATOR",
+    "nrpNip": "198001012005012001"
+  },
+  {
+    "id": 2,
+    "nama": "Agus Prasetyo",
+    "email": "agus@sikap.test",
+    "role": "DOSEN",
+    "nrpNip": "197805102006041002"
+  },
+  {
+    "id": 3,
+    "nama": "Sari Dewi",
+    "email": "sari@sikap.test",
+    "role": "DOSEN",
+    "nrpNip": "198203152008122003"
+  },
+  {
+    "id": 11,
+    "nama": "Budi Santoso",
+    "email": "budi@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251001"
+  },
+  {
+    "id": 12,
+    "nama": "Citra Lestari",
+    "email": "citra@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251002"
+  },
+  {
+    "id": 13,
+    "nama": "Dimas Saputra",
+    "email": "dimas@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251003"
+  },
+  {
+    "id": 14,
+    "nama": "Eka Putri",
+    "email": "eka@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251004"
+  },
+  {
+    "id": 15,
+    "nama": "Fajar Nugroho",
+    "email": "fajar@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251005"
+  },
+  {
+    "id": 16,
+    "nama": "Gita Maharani",
+    "email": "gita@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251006"
+  },
+  {
+    "id": 17,
+    "nama": "Hendra Wijaya",
+    "email": "hendra@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251007"
+  },
+  {
+    "id": 18,
+    "nama": "Indah Permata",
+    "email": "indah@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251008"
+  },
+  {
+    "id": 19,
+    "nama": "Joko Susilo",
+    "email": "joko@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251009"
+  },
+  {
+    "id": 20,
+    "nama": "Kartika Sari",
+    "email": "kartika@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251010"
+  },
+  {
+    "id": 21,
+    "nama": "Lukman Hakim",
+    "email": "lukman@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251011"
+  },
+  {
+    "id": 22,
+    "nama": "Maya Anggraini",
+    "email": "maya@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251012"
+  },
+  {
+    "id": 23,
+    "nama": "Nanda Pratama",
+    "email": "nanda@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251013"
+  },
+  {
+    "id": 24,
+    "nama": "Oktavia Rahma",
+    "email": "oktavia@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251014"
+  },
+  {
+    "id": 25,
+    "nama": "Putu Adi",
+    "email": "putu@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251015"
+  },
+  {
+    "id": 26,
+    "nama": "Qori Amalia",
+    "email": "qori@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251016"
+  },
+  {
+    "id": 27,
+    "nama": "Rizky Ramadhan",
+    "email": "rizky@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251017"
+  },
+  {
+    "id": 28,
+    "nama": "Siti Nurhaliza",
+    "email": "siti@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251018"
+  },
+  {
+    "id": 29,
+    "nama": "Taufik Hidayat",
+    "email": "taufik@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251019"
+  },
+  {
+    "id": 30,
+    "nama": "Umi Kalsum",
+    "email": "umi@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251020"
+  },
+  {
+    "id": 31,
+    "nama": "Vino Bastian",
+    "email": "vino@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251021"
+  },
+  {
+    "id": 32,
+    "nama": "Wulan Sari",
+    "email": "wulan@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251022"
+  },
+  {
+    "id": 33,
+    "nama": "Yoga Firmansyah",
+    "email": "yoga@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251023"
+  },
+  {
+    "id": 34,
+    "nama": "Zahra Aulia",
+    "email": "zahra@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251024"
+  },
+  {
+    "id": 35,
+    "nama": "Arif Budiman",
+    "email": "arif@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251025"
+  },
+  {
+    "id": 36,
+    "nama": "Bella Safira",
+    "email": "bella@sikap.test",
+    "role": "MAHASISWA",
+    "nrpNip": "5027251026"
+  }
+]

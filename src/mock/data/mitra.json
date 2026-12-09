@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nama": "PT Nusantara Digital",
+    "bidang": "Pengembangan Web",
+    "kota": "Surabaya",
+    "sisaKuota": 3
+  },
+  {
+    "id": 2,
+    "nama": "CV Kode Kreatif",
+    "bidang": "Aplikasi Mobile",
+    "kota": "Malang",
+    "sisaKuota": 1
+  },
+  {
+    "id": 3,
+    "nama": "PT Data Samudra",
+    "bidang": "Data Engineering",
+    "kota": "Jakarta",
+    "sisaKuota": 0
+  },
+  {
+    "id": 4,
+    "nama": "Lintas Awan",
+    "bidang": "Cloud & DevOps",
+    "kota": "Bandung",
+    "sisaKuota": 2
+  }
+]

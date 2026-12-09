@@ -116,6 +116,22 @@ describe('api()', () => {
     expect(pindahKeLogin).toHaveBeenCalledTimes(1)
   })
 
+  it('VITE_USE_MOCK=true → dijawab mock, fetch tidak dipanggil', async () => {
+    vi.stubEnv('VITE_USE_MOCK', 'true')
+    setAuth({ token: 't', user: { id: 1, nama: 'Rina', email: 'k@x', role: 'KOORDINATOR', nrpNip: '1' } })
+    const res = await api<{ total: number }>('/pendaftaran')
+    expect(res.total).toBe(25)
+    expect(fetchPalsu).not.toHaveBeenCalled()
+  })
+
+  it('mock juga melempar ApiError yang sama (404)', async () => {
+    vi.stubEnv('VITE_USE_MOCK', 'true')
+    setAuth({ token: 't', user: { id: 1, nama: 'Rina', email: 'k@x', role: 'KOORDINATOR', nrpNip: '1' } })
+    const err = await tangkapError(api('/pendaftaran/9999'))
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err.status).toBe(404)
+  })
+
   it('401 di /auth/login (password salah) → tidak pindah halaman', async () => {
     fetchPalsu.mockResolvedValue(respons(401, { message: 'Email atau password salah' }))
     const err = await tangkapError(api('/auth/login', { method: 'POST', body: { email: 'a', password: 'b' } }))

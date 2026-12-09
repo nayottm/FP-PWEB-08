@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RequireRole } from './auth/RequireRole'
 import { AppLayout } from './components/AppLayout'
+import { DevRoleSwitcher } from './mock/DevRoleSwitcher'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PendaftaranDetailPage } from './pages/pendaftaran/PendaftaranDetailPage'
 import { PendaftaranFormPage } from './pages/pendaftaran/PendaftaranFormPage'
@@ -16,8 +17,8 @@ const SEMUA_ROLE: Role[] = ['MAHASISWA', 'KOORDINATOR', 'DOSEN']
 // Untuk menjawab "halaman apa saja yang ada?", cukup buka file ini.
 // Data diambil di dalam halaman (useFetch), bukan lewat loader React Router: satu pola saja.
 export const routes: RouteObject[] = [
-  // Publik. Halaman login milik D.
-  { path: PATHS.login, element: <PlaceholderPage judul="Login" /> },
+  // Publik. Halaman login milik D; sementara berisi pemilih akun contoh (hanya saat mock aktif).
+  { path: PATHS.login, element: <PlaceholderPage judul="Login"><DevRoleSwitcher /></PlaceholderPage> },
 
   // Semua halaman di bawah ini memakai kerangka AppLayout (header + isi).
   {

@@ -18,6 +18,18 @@ export interface ApiOptions {
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
   const { method = 'GET', body, query, signal } = options
 
+  // 0. Saklar mock: backend belum siap → jawab dari data contoh di src/mock, tanpa fetch.
+  //    import() dinamis: kode mock hanya dimuat bila saklar menyala.
+  if (import.meta.env.VITE_USE_MOCK === 'true') {
+    const { mockApi } = await import('../mock/mockApi')
+    try {
+      return (await mockApi(method, path, query ?? {}, body, getAuth()?.user ?? null)) as T
+    } catch (e) {
+      tanganiSesiHabis(e, path)
+      throw e
+    }
+  }
+
   // 1. Susun header: token bila sudah login, Content-Type bila ada body.
   const headers: Record<string, string> = {}
   const auth = getAuth()
@@ -46,14 +58,19 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 
   // 4. Gagal: ubah jadi ApiError dengan pesan dari server.
   const error = await bacaError(res)
+  tanganiSesiHabis(error, path)
+  throw error
+}
 
-  // Token kedaluwarsa → hapus sesi dan ke /login.
-  // Kecuali di /auth/login sendiri: di sana 401 artinya password salah, cukup tampilkan pesannya.
-  if (res.status === 401 && path !== '/auth/login') {
+/**
+ * Token kedaluwarsa (401) → hapus sesi dan ke /login.
+ * Kecuali di /auth/login sendiri: di sana 401 artinya password salah, cukup tampilkan pesannya.
+ */
+function tanganiSesiHabis(error: unknown, path: string): void {
+  if (error instanceof ApiError && error.status === 401 && path !== '/auth/login') {
     clearAuth()
     pindahKeLogin()
   }
-  throw error
 }
 
 /** VITE_API_URL + path + query string. Nilai kosong dibuang supaya URL rapi. */
