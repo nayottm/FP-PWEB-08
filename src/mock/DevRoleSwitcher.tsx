@@ -23,9 +23,13 @@ export function DevRoleSwitcher() {
   }
 
   return (
-    <label>
+    <label className="grid gap-1 text-[13px]">
       Akun contoh (mock):{' '}
-      <select value={user?.id ?? ''} onChange={(e) => pilihAkun(Number(e.target.value))}>
+      <select
+        value={user?.id ?? ''}
+        onChange={(e) => pilihAkun(Number(e.target.value))}
+        className="h-9 w-full min-w-0 rounded-kontrol border border-batas bg-permukaan px-2 text-sm text-tinta"
+      >
         <option value="" disabled>Pilih akun…</option>
         {akunContoh.map((u) => (
           <option key={u.id} value={u.id}>{u.nama} · {u.role}</option>
