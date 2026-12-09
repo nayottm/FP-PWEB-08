@@ -86,10 +86,10 @@
 
 ## Fase 4 — Frontend React *(ketentuan 5)*
 **Fondasi** [D]
-- [ ] Vite + React + React Router + Tailwind
-- [ ] Helper `api()` berbasis Fetch: kirim JWT, ubah error API jadi objek yang mudah ditampilkan
-- [ ] Simpan sesi login, route yang dilindungi per peran, tombol logout
-- [ ] Komponen reusable: `StatusBadge`, `DataTable`, `Pagination`, `ConfirmButton`, `ErrorAlert`
+- [x] Vite + React + React Router + Tailwind *(dikerjakan C)*
+- [x] Helper `api()` berbasis Fetch: kirim JWT, ubah error API jadi objek yang mudah ditampilkan *(C)*
+- [ ] Simpan sesi login, route yang dilindungi per peran, tombol logout *(sebagian: sesi, `RequireRole`, dan logout sudah dibuat C; tinggal halaman login D)*
+- [x] Komponen reusable: `StatusBadge`, `DataTable`, `Pagination`, `ConfirmButton`, `ErrorAlert` *(C)*
 
 **Halaman**
 - [ ] `/login` [D]
