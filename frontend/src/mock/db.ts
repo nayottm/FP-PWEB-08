@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- JSON contoh dibaca sebagai bentuk tabel di bawah */
 import type {
-  AuthUser, LogAktivitas, Logbook, MitraOption, PendaftaranDetail, PendaftaranRingkas,
+  AuthUser, LogAktivitas, Logbook, Mitra, PendaftaranDetail, PendaftaranRingkas,
   StatusPendaftaran, StatusPilihan, UserRingkas,
 } from '../types/api'
 import mitraJson from './data/mitra.json'
@@ -19,13 +19,13 @@ export interface PendaftaranRow {
   pilihan: PilihanRow[]; logbook: Logbook[]; log: LogRow[]
 }
 
-interface Db { users: AuthUser[]; mitra: MitraOption[]; pendaftaran: PendaftaranRow[] }
+interface Db { users: AuthUser[]; mitra: Mitra[]; pendaftaran: PendaftaranRow[] }
 
 // structuredClone: salinan baru, supaya perubahan tidak mengotori data JSON asli.
 function dataAwal(): Db {
   return structuredClone({
     users: usersJson as AuthUser[],
-    mitra: mitraJson as MitraOption[],
+    mitra: mitraJson as Mitra[],
     pendaftaran: pendaftaranJson as any as PendaftaranRow[],
   })
 }
@@ -41,7 +41,7 @@ export function cariUser(id: number): AuthUser | undefined {
   return db.users.find((u) => u.id === id)
 }
 
-export function cariMitra(id: number): MitraOption | undefined {
+export function cariMitra(id: number): Mitra | undefined {
   return db.mitra.find((m) => m.id === id)
 }
 

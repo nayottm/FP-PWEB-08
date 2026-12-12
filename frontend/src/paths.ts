@@ -8,6 +8,7 @@ export const PATHS = {
   pendaftaranDetail: '/pendaftaran/:id',
   pendaftaranUbah: '/pendaftaran/:id/ubah',
   mitraList: '/mitra',
+  mitraBaru: '/mitra/baru',
   mitraEdit: '/mitra/:id/edit',
 } as const
 
@@ -19,4 +20,9 @@ export function detailPath(id: number): string {
 /** Path formulir ubah pilihan, mis. ubahPath(7) → "/pendaftaran/7/ubah". */
 export function ubahPath(id: number): string {
   return `/pendaftaran/${id}/ubah`
+}
+
+/** Path formulir ubah mitra, mis. mitraEditPath(3) → "/mitra/3/edit". */
+export function mitraEditPath(id: number): string {
+  return `/mitra/${id}/edit`
 }

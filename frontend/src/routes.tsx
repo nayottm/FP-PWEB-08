@@ -1,12 +1,14 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RequireRole } from './auth/RequireRole'
 import { AppLayout } from './components/AppLayout'
-import { DevRoleSwitcher } from './mock/DevRoleSwitcher'
+import { DashboardPage } from './pages/dashboard/DashboardPage'
+import { LoginPage } from './pages/LoginPage'
+import { MitraFormPage } from './pages/mitra/MitraFormPage'
+import { MitraListPage } from './pages/mitra/MitraListPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PendaftaranDetailPage } from './pages/pendaftaran/PendaftaranDetailPage'
 import { PendaftaranFormPage } from './pages/pendaftaran/PendaftaranFormPage'
 import { PendaftaranListPage } from './pages/pendaftaran/PendaftaranListPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { PATHS } from './paths'
 import type { Role } from './types/api'
 
@@ -17,8 +19,8 @@ const SEMUA_ROLE: Role[] = ['MAHASISWA', 'KOORDINATOR', 'DOSEN']
 // Untuk menjawab "halaman apa saja yang ada?", cukup buka file ini.
 // Data diambil di dalam halaman (useFetch), bukan lewat loader React Router: satu pola saja.
 export const routes: RouteObject[] = [
-  // Publik. Halaman login milik D; sementara berisi pemilih akun contoh (hanya saat mock aktif).
-  { path: PATHS.login, element: <PlaceholderPage judul="Login"><DevRoleSwitcher /></PlaceholderPage> },
+  // Publik. Halaman login milik D (pemilih akun contoh ada di dalamnya selama mock aktif).
+  { path: PATHS.login, element: <LoginPage /> },
 
   // Semua halaman di bawah ini memakai kerangka AppLayout (header + isi).
   {
@@ -36,10 +38,12 @@ export const routes: RouteObject[] = [
       // Tambahan di luar brief §8: untuk aksi "Ubah pilihan", memakai ulang formulir baru.
       { path: PATHS.pendaftaranUbah, element: <RequireRole roles={['MAHASISWA']}><PendaftaranFormPage mode="ubah" /></RequireRole> },
 
-      // ===== Bagian D: dashboard dan mitra (placeholder sampai D mengisi) =====
-      { path: PATHS.dashboard, element: <RequireRole roles={['KOORDINATOR']}><PlaceholderPage judul="Dashboard" /></RequireRole> },
-      { path: PATHS.mitraList, element: <RequireRole roles={['KOORDINATOR']}><PlaceholderPage judul="Daftar Mitra" /></RequireRole> },
-      { path: PATHS.mitraEdit, element: <RequireRole roles={['KOORDINATOR']}><PlaceholderPage judul="Ubah Mitra" /></RequireRole> },
+      // ===== Bagian D: dashboard dan mitra =====
+      { path: PATHS.dashboard, element: <RequireRole roles={['KOORDINATOR']}><DashboardPage /></RequireRole> },
+      { path: PATHS.mitraList, element: <RequireRole roles={['KOORDINATOR']}><MitraListPage /></RequireRole> },
+      // "/mitra/baru" tambahan di luar brief §8 (formulir tambah), memakai ulang formulir ubah.
+      { path: PATHS.mitraBaru, element: <RequireRole roles={['KOORDINATOR']}><MitraFormPage mode="baru" /></RequireRole> },
+      { path: PATHS.mitraEdit, element: <RequireRole roles={['KOORDINATOR']}><MitraFormPage mode="ubah" /></RequireRole> },
 
       // Alamat lain yang tidak terdaftar.
       { path: '*', element: <NotFoundPage /> },
