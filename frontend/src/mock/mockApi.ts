@@ -3,6 +3,9 @@ import type { Query } from '../lib/api'
 import type { AuthUser, LoginRequest, LoginResponse, UserRingkas } from '../types/api'
 import { db } from './db'
 import * as aksi from './mockAksi'
+import * as dashboard from './mockDashboard'
+import * as logbook from './mockLogbook'
+import * as mitra from './mockMitra'
 import * as pendaftaran from './mockPendaftaran'
 
 // Pengganti backend selama VITE_USE_MOCK=true. Dipanggil dari api(), bukan dari halaman.
@@ -29,8 +32,27 @@ export async function mockApi(
   const id = Number(idTeks)
   const b = body as never // bentuk body dicek di masing-masing fungsi
 
-  if (method === 'GET' && path === '/mitra/options') return db.mitra.map((m) => ({ ...m }))
+  if (method === 'GET' && path === '/mitra/options') {
+    return db.mitra.map(({ id, nama, bidang, kota, sisaKuota }) => ({ id, nama, bidang, kota, sisaKuota }))
+  }
   if (method === 'GET' && path === '/dosen/options') return dosenOptions(user)
+
+  if (method === 'PATCH' && sumber === 'logbook' && idTeks !== undefined) return logbook.reviewLogbook(id, b, user)
+
+  // ===== Bagian D: CRUD mitra dan dashboard, hanya koordinator =====
+  if (sumber === 'mitra' || sumber === 'dashboard') {
+    if (user.role !== 'KOORDINATOR') throw new ApiError(403, 'Hanya koordinator')
+    if (method === 'GET' && path === '/dashboard/ringkasan') return dashboard.ringkasan(query)
+    if (sumber === 'mitra' && idTeks === undefined) {
+      if (method === 'GET') return mitra.daftarMitra(query)
+      if (method === 'POST') return mitra.buatMitra(b)
+    }
+    if (sumber === 'mitra' && idTeks !== undefined && aksiNama === undefined) {
+      if (method === 'GET') return mitra.ambilMitra(id)
+      if (method === 'PUT') return mitra.ubahMitra(id, b)
+      if (method === 'DELETE') return mitra.hapusMitra(id)
+    }
+  }
 
   if (sumber === 'pendaftaran') {
     if (idTeks === undefined) {
@@ -47,6 +69,9 @@ export async function mockApi(
       if (aksiNama === 'tolak-mitra') return aksi.tolakMitra(id, b, user)
       if (aksiNama === 'mulai') return aksi.mulai(id, b, user)
       if (aksiNama === 'batalkan-penempatan') return aksi.batalkanPenempatan(id, b, user)
+      // Bagian D: logbook (mahasiswa) dan nilai akhir (dosen)
+      if (aksiNama === 'logbook') return logbook.kirimLogbook(id, b, user)
+      if (aksiNama === 'selesai') return logbook.selesai(id, b, user)
     }
   }
   throw new ApiError(404, `Mock belum mendukung ${method} ${path}`)

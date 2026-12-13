@@ -48,6 +48,29 @@ export interface MitraOption {
   id: Id; nama: string; bidang: string; kota: string; sisaKuota: number
 }
 
+// ===== Mitra (CRUD, milik D; endpoint milik A) =====
+export interface Mitra extends MitraOption { kuota: number } // kolom brief §5: kuota, sisaKuota
+export interface MitraInput { nama: string; bidang: string; kota: string; kuota: number }
+
+// ===== Dashboard (usulan D untuk GET /dashboard/ringkasan, menunggu A) =====
+export interface KuotaMitra { id: Id; nama: string; bidang: string; kuota: number; sisaKuota: number }
+export interface LogbookTertinggal {
+  pendaftaranId: Id
+  mahasiswa: UserRingkas
+  mitra: MitraRingkas | null
+  terakhir: string // logbook terakhir, atau tglMulai bila belum pernah isi
+  hari: number     // hari sejak `terakhir`
+}
+export interface AktivitasTerbaru extends LogAktivitas { pendaftaranId: Id; mahasiswa: UserRingkas }
+export interface DashboardRingkasan {
+  waktu: string                                    // kapan angka dihitung di server (ISO), untuk label "diperbarui"
+  total: number                                    // semua pendaftaran yang cocok filter
+  perStatus: Record<StatusPendaftaran, number>
+  kuotaMitra: KuotaMitra[]
+  logbookTertinggal: LogbookTertinggal[]           // BERJALAN, > 7 hari tanpa logbook
+  aktivitasTerbaru: AktivitasTerbaru[]             // 10 terakhir, terbaru di atas
+}
+
 // ===== Pendaftaran =====
 export interface PilihanMitra {
   id: Id
@@ -116,3 +139,8 @@ export interface AlasanInput { keterangan?: string }              // tolak, bata
 export interface TerimaInput { mitraId: Id }                      // brief §7
 export interface TolakMitraInput { mitraId: Id; keterangan?: string } // ⚠ AMBIGU
 export interface MulaiInput { dosenId: Id; tglMulai: string }     // ⚠ AMBIGU; tglMulai "YYYY-MM-DD"
+
+// Logbook dan nilai (milik D, endpoint B; ⚠ usulan, menunggu B)
+export interface LogbookInput { mingguKe: number; kegiatan: string }               // POST /pendaftaran/:id/logbook
+export interface ReviewLogbookInput { status: 'DISETUJUI' | 'REVISI'; catatanDosen?: string } // PATCH /logbook/:id
+export interface NilaiInput { nilai: number }                                       // POST /pendaftaran/:id/selesai
