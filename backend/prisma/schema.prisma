@@ -1,0 +1,155 @@
+// SIKAP — Sistem Informasi Kerja Praktik
+// Skema database (PostgreSQL). Bagian A.
+//
+// Yang TIDAK bisa ditulis di Prisma (CHECK constraint, partial unique index) ada di migrasi
+// `guard_aturan`. Jangan dihapus: itu "sabuk pengaman" terakhir kalau kode backend lolos.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── ENUM ─────────────────────────
+
+enum Role {
+  MAHASISWA
+  KOORDINATOR
+  DOSEN
+}
+
+enum StatusPendaftaran {
+  DIAJUKAN
+  DIVERIFIKASI
+  DITERIMA
+  BERJALAN
+  SELESAI
+  DITOLAK
+  DIBATALKAN
+}
+
+enum StatusPilihan {
+  MENUNGGU
+  DITERIMA
+  DITOLAK
+  GUGUR
+}
+
+enum StatusLogbook {
+  MENUNGGU
+  DISETUJUI
+  REVISI
+}
+
+// ───────────────────────── TABEL ─────────────────────────
+
+/// Satu tabel untuk tiga peran. nrpNip = NRP (mahasiswa) atau NIP (dosen/koordinator).
+model User {
+  id           Int      @id @default(autoincrement())
+  nama         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  nrpNip       String   @unique
+  createdAt    DateTime @default(now())
+
+  pendaftaran      Pendaftaran[]  @relation("MahasiswaPendaftaran")
+  dibimbing        Pendaftaran[]  @relation("DosenPembimbing")
+  logAktivitas     LogAktivitas[]
+}
+
+/// Perusahaan mitra. sisaKuota dijaga oleh transaksi "Terima" / "Batalkan penempatan" (bagian B).
+model Mitra {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  bidang    String
+  kota      String
+  kuota     Int
+  sisaKuota Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pilihan    PilihanMitra[]
+  diterimaDi Pendaftaran[]
+
+  @@index([bidang])
+}
+
+/// Induk: satu pengajuan KP milik satu mahasiswa.
+model Pendaftaran {
+  id              Int               @id @default(autoincrement())
+  mahasiswaId     Int
+  status          StatusPendaftaran @default(DIAJUKAN)
+  mitraDiterimaId Int?
+  dosenId         Int?
+  tglMulai        DateTime?         @db.Date
+  nilaiAkhir      Float?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  mahasiswa     User           @relation("MahasiswaPendaftaran", fields: [mahasiswaId], references: [id])
+  mitraDiterima Mitra?         @relation(fields: [mitraDiterimaId], references: [id])
+  dosen         User?          @relation("DosenPembimbing", fields: [dosenId], references: [id])
+  pilihan       PilihanMitra[]
+  logbook       Logbook[]
+  log           LogAktivitas[]
+
+  @@index([mahasiswaId])
+  @@index([status])
+  @@index([mitraDiterimaId])
+  @@index([createdAt])
+}
+
+/// Detail + penghubung many-to-many Pendaftaran ↔ Mitra.
+/// posisi = posisi/peran yang dilamar di mitra itu (mis. "Backend Developer"), opsional.
+model PilihanMitra {
+  id            Int           @id @default(autoincrement())
+  pendaftaranId Int
+  mitraId       Int
+  prioritas     Int
+  posisi        String?
+  status        StatusPilihan @default(MENUNGGU)
+
+  pendaftaran Pendaftaran @relation(fields: [pendaftaranId], references: [id], onDelete: Cascade)
+  mitra       Mitra       @relation(fields: [mitraId], references: [id])
+
+  @@unique([pendaftaranId, mitraId])
+  @@unique([pendaftaranId, prioritas])
+  @@index([mitraId])
+}
+
+/// Logbook mingguan (monitoring).
+model Logbook {
+  id            Int           @id @default(autoincrement())
+  pendaftaranId Int
+  mingguKe      Int
+  kegiatan      String
+  status        StatusLogbook @default(MENUNGGU)
+  catatanDosen  String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  pendaftaran Pendaftaran @relation(fields: [pendaftaranId], references: [id], onDelete: Cascade)
+
+  @@unique([pendaftaranId, mingguKe])
+}
+
+/// Jejak setiap perubahan status (append-only: tidak pernah di-update / dihapus).
+model LogAktivitas {
+  id            Int                @id @default(autoincrement())
+  pendaftaranId Int
+  userId        Int
+  aksi          String
+  statusDari    StatusPendaftaran?
+  statusKe      StatusPendaftaran?
+  keterangan    String?
+  createdAt     DateTime           @default(now())
+
+  pendaftaran Pendaftaran @relation(fields: [pendaftaranId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id])
+
+  @@index([pendaftaranId])
+  @@index([createdAt])
+}

@@ -1,0 +1,99 @@
+digraph SIKAP {
+  graph [rankdir=TB, splines=polyline, nodesep=1.2, ranksep=1.3, fontname="Helvetica", bgcolor="white", pad=0.5,
+         label="ERD SIKAP — Sistem Informasi Kerja Praktik (PostgreSQL + Prisma)\n\n", labelloc=t, fontsize=22]
+  node  [shape=plain, fontname="Helvetica", fontsize=12]
+  edge  [fontname="Helvetica", fontsize=11, color="#444444", arrowsize=0.9, penwidth=1.2,
+         arrowhead=crow, arrowtail=tee, dir=both, labeldistance=2.2]
+
+  User [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#1f3a5f"><FONT COLOR="white"><B>User</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT" PORT="id"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nama</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">email</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">passwordHash</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">role</TD><TD ALIGN="LEFT">Role (enum)</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">nrpNip</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">createdAt</TD><TD ALIGN="LEFT">DateTime</TD></TR>
+    </TABLE>>]
+
+  Mitra [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#1f3a5f"><FONT COLOR="white"><B>Mitra</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT" PORT="id"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nama</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">bidang</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">kota</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">kuota</TD><TD ALIGN="LEFT">Int  (CHECK ≥ 0)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">sisaKuota</TD><TD ALIGN="LEFT">Int  (CHECK 0..kuota)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">createdAt, updatedAt</TD><TD ALIGN="LEFT">DateTime</TD></TR>
+    </TABLE>>]
+
+  Pendaftaran [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#8a2b2b"><FONT COLOR="white"><B>Pendaftaran</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT" PORT="id"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="mhs">mahasiswaId</TD><TD ALIGN="LEFT">→ User.id</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">StatusPendaftaran</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="mitra">mitraDiterimaId?</TD><TD ALIGN="LEFT">→ Mitra.id</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="dosen">dosenId?</TD><TD ALIGN="LEFT">→ User.id</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">tglMulai?</TD><TD ALIGN="LEFT">Date</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">nilaiAkhir?</TD><TD ALIGN="LEFT">Float (0..100)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">createdAt, updatedAt</TD><TD ALIGN="LEFT">DateTime</TD></TR>
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#fff4d6"><FONT POINT-SIZE="9">partial unique: 1 pendaftaran non-final / mahasiswa</FONT></TD></TR>
+    </TABLE>>]
+
+  PilihanMitra [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#2f6b3a"><FONT COLOR="white"><B>PilihanMitra</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="pend">pendaftaranId</TD><TD ALIGN="LEFT">→ Pendaftaran.id</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="mitra">mitraId</TD><TD ALIGN="LEFT">→ Mitra.id</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">prioritas</TD><TD ALIGN="LEFT">Int (1..3)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">posisi?</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">StatusPilihan</TD></TR>
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#fff4d6"><FONT POINT-SIZE="9">unique(pendaftaranId, mitraId)<BR ALIGN="LEFT"/>unique(pendaftaranId, prioritas)<BR ALIGN="LEFT"/>partial unique: 1 DITERIMA / pendaftaran<BR ALIGN="LEFT"/></FONT></TD></TR>
+    </TABLE>>]
+
+  Logbook [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#2f6b3a"><FONT COLOR="white"><B>Logbook</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="pend">pendaftaranId</TD><TD ALIGN="LEFT">→ Pendaftaran.id</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">mingguKe</TD><TD ALIGN="LEFT">Int (≥ 1)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">kegiatan</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">status</TD><TD ALIGN="LEFT">StatusLogbook</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">catatanDosen?</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">createdAt, updatedAt</TD><TD ALIGN="LEFT">DateTime</TD></TR>
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#fff4d6"><FONT POINT-SIZE="9">unique(pendaftaranId, mingguKe)</FONT></TD></TR>
+    </TABLE>>]
+
+  LogAktivitas [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#2f6b3a"><FONT COLOR="white"><B>LogAktivitas</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">Int</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="pend">pendaftaranId</TD><TD ALIGN="LEFT">→ Pendaftaran.id</TD></TR>
+      <TR><TD>FK</TD><TD ALIGN="LEFT" PORT="user">userId</TD><TD ALIGN="LEFT">→ User.id</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">aksi</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">statusDari?, statusKe?</TD><TD ALIGN="LEFT">StatusPendaftaran</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">keterangan?</TD><TD ALIGN="LEFT">String</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">createdAt</TD><TD ALIGN="LEFT">DateTime</TD></TR>
+      <TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#fff4d6"><FONT POINT-SIZE="9">trigger: append-only (UPDATE ditolak)</FONT></TD></TR>
+    </TABLE>>]
+
+    // Susunan: baris atas User & Mitra, tengah Pendaftaran, bawah tiga tabel anak.
+  {rank=same; User; Mitra}
+  {rank=same; LogAktivitas; Logbook; PilihanMitra}
+  User -> Mitra [style=invis]
+  LogAktivitas -> Logbook -> PilihanMitra [style=invis]
+
+  // "1" di ujung tabel induk, "N" di ujung tabel anak.
+  User        -> Pendaftaran [taillabel="1", headlabel="N", label=" mahasiswa "]
+  User        -> Pendaftaran [taillabel="0..1", headlabel="N", style=dashed, label=" dosen pembimbing "]
+  Mitra       -> Pendaftaran [taillabel="0..1", headlabel="N", style=dashed, label=" mitra diterima "]
+  Pendaftaran -> PilihanMitra [taillabel="1", headlabel="N", label=" maks 3 pilihan "]
+  Pendaftaran -> Logbook      [taillabel="1", headlabel="N"]
+  Pendaftaran -> LogAktivitas [taillabel="1", headlabel="N"]
+  Mitra       -> PilihanMitra [taillabel="1", headlabel="N"]
+  User        -> LogAktivitas [taillabel="1", headlabel="N"]
+}

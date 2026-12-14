@@ -1,0 +1,17 @@
+# Database lokal untuk development:  docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: sikap-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sikap
+      POSTGRES_PASSWORD: sikap
+      POSTGRES_DB: sikap
+    ports:
+      - "5432:5432"
+    volumes:
+      - sikap-data:/var/lib/postgresql/data
+
+volumes:
+  sikap-data:
