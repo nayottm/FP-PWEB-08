@@ -6,7 +6,7 @@ interface ConfirmButtonProps {
   label: string
   confirmText: string            // pertanyaan konfirmasi, mis. "Terima Budi di Mitra A? …"
   onConfirm: () => Promise<void> // aksi sebenarnya (panggil API); error ditangani pemanggil
-  variant?: 'primary' | 'danger' // primary = berisi; danger = bergaris merah (UI.md §5)
+  variant?: 'primary' | 'danger' // primary = berisi Biru ITS; danger = bergaris Fire Bricks
   disabled?: boolean
   keterangan?: string            // alasan tombol nonaktif, mis. "Kuota penuh. …" (wajib bila disabled karena aturan)
 }
@@ -17,14 +17,11 @@ type Tahap = 'awal' | 'konfirmasi' | 'proses'
 // klik → muncul pertanyaan + Ya/Batal → Ya menjalankan onConfirm → tombol nonaktif "Memproses…" sampai selesai.
 export function ConfirmButton({ label, confirmText, onConfirm, variant = 'primary', disabled = false, keterangan }: ConfirmButtonProps) {
   const [tahap, setTahap] = useState<Tahap>('awal')
-  // Penjaga klik ganda. Ref (bukan state) karena berubah SEKETIKA, sebelum React sempat menggambar ulang.
-  // Tetap, jaminan sebenarnya ada di backend (update bersyarat → 409 untuk klik kedua).
   const sedangProses = useRef(false)
   const tombolAsal = useRef<HTMLButtonElement>(null)
   const kembalikanFokus = useRef(false)
   const idKet = useId()
 
-  // Setelah Batal/selesai, fokus kembali ke tombol asal supaya pengguna keyboard tidak kehilangan posisi.
   useEffect(() => {
     if (tahap === 'awal' && kembalikanFokus.current) {
       kembalikanFokus.current = false
@@ -33,7 +30,7 @@ export function ConfirmButton({ label, confirmText, onConfirm, variant = 'primar
   }, [tahap])
 
   async function jalankan() {
-    if (sedangProses.current) return // klik "Ya" kedua diabaikan
+    if (sedangProses.current) return
     sedangProses.current = true
     setTahap('proses')
     try {
@@ -65,7 +62,7 @@ export function ConfirmButton({ label, confirmText, onConfirm, variant = 'primar
           {label}
         </button>
         {disabled && keterangan && (
-          <span id={idKet} className="max-w-prose text-sm font-bold text-bahaya">{keterangan}</span>
+          <span id={idKet} className="max-w-prose text-sm font-semibold text-bahaya">{keterangan}</span>
         )}
       </span>
     )
@@ -76,9 +73,9 @@ export function ConfirmButton({ label, confirmText, onConfirm, variant = 'primar
     <div
       role="group"
       aria-label={`Konfirmasi ${label}`}
-      className="flex flex-wrap items-center justify-between gap-3 rounded-kontrol border-2 border-stempel bg-latar px-4 py-3"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-kontrol border border-its-biru/35 border-l-4 border-l-its-biru bg-its-biru-pucat/70 px-4 py-3 shadow-xs"
     >
-      <p className="max-w-[54ch]">{confirmText}</p>
+      <p className="max-w-[54ch] text-sm font-medium text-tinta">{confirmText}</p>
       <span className="flex flex-wrap gap-2" aria-live="polite">
         <button
           type="button"

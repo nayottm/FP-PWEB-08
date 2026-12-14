@@ -1,7 +1,7 @@
 import type { ApiError } from '../lib/api-error'
 import { TOMBOL } from './tombol'
 
-// Petunjuk langkah berikutnya per kode error (UI.md §6). Hanya teks tampilan, bukan aturan.
+// Petunjuk langkah berikutnya per kode error. Hanya teks tampilan, bukan aturan.
 function petunjuk(status: number): string | null {
   if (status === 0) return 'Periksa koneksi atau pastikan server menyala.'
   if (status === 400) return 'Periksa isian yang bertanda merah.'
@@ -12,8 +12,7 @@ function petunjuk(status: number): string | null {
   return null
 }
 
-// Kotak pesan error dari API. null = tidak tampil.
-// Pesan per field (error.errors) sengaja TIDAK ditampilkan di sini; formulir menaruhnya di samping field.
+// Kotak pesan error dari API dengan aksen Fire Bricks ITS (#B31E23). null = tidak tampil.
 export function ErrorAlert({ error, onRetry }: { error: ApiError | null; onRetry?: () => void }) {
   if (!error) return null
   const saran = petunjuk(error.status)
@@ -21,11 +20,11 @@ export function ErrorAlert({ error, onRetry }: { error: ApiError | null; onRetry
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-kontrol border-2 border-bahaya bg-st-gagal-latar px-4 py-3 text-st-gagal"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-kontrol border border-bahaya/40 border-l-4 border-l-bahaya bg-st-gagal-latar px-4 py-3 text-st-gagal shadow-xs"
     >
       <div>
         <p className="font-bold">{error.message}</p>
-        {saran && <p className="text-sm text-tinta">{saran}</p>}
+        {saran && <p className="mt-0.5 text-sm text-tinta">{saran}</p>}
       </div>
       {onRetry && (
         <button type="button" onClick={onRetry} className={TOMBOL.garis}>

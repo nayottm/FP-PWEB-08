@@ -4,7 +4,7 @@ import { PATHS } from '../paths'
 import type { AuthUser } from '../types/api'
 import usersJson from './data/users.json'
 
-// Alat bantu selama halaman /login milik D belum ada: pilih akun contoh lalu langsung "login".
+// Alat bantu pengembangan selama mock aktif: pilih akun contoh lalu langsung "login".
 // Hanya tampil bila VITE_USE_MOCK=true, jadi tidak pernah muncul saat memakai backend asli.
 const akunContoh = usersJson as AuthUser[]
 
@@ -17,18 +17,17 @@ export function DevRoleSwitcher() {
   function pilihAkun(id: number) {
     const akun = akunContoh.find((u) => u.id === id)
     if (!akun) return
-    // Token palsu, sama formatnya dengan jawaban mock POST /auth/login.
     login({ token: `mock-token-${akun.id}`, user: akun })
     navigate(PATHS.pendaftaranList)
   }
 
   return (
-    <label className="grid gap-1 text-[13px]">
-      Akun contoh (mock):{' '}
+    <label className="grid gap-1.5 text-xs font-semibold">
+      <span className="uppercase tracking-[0.06em] opacity-85">Akun contoh (mock):</span>
       <select
         value={user?.id ?? ''}
         onChange={(e) => pilihAkun(Number(e.target.value))}
-        className="h-9 w-full min-w-0 rounded-kontrol border border-batas bg-permukaan px-2 text-sm text-tinta"
+        className="h-9 w-full min-w-0 rounded-kontrol border border-batas/80 bg-permukaan px-2.5 text-sm font-medium text-tinta shadow-xs focus:border-its-biru"
       >
         <option value="" disabled>Pilih akun…</option>
         {akunContoh.map((u) => (

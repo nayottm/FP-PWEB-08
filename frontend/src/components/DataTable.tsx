@@ -20,14 +20,12 @@ interface DataTableProps<T> {
 
 const BARIS_SKELETON = [1, 2, 3, 4, 5]
 
-// Tabel umum. Kondisi memuat (skeleton) dan kosong (emptyText) diurus di sini,
-// jadi setiap halaman yang memakai tabel otomatis punya keduanya.
-// Kondisi error tidak di sini: halaman menampilkan ErrorAlert sebagai pengganti tabel.
+// Tabel umum bergaya kartu putih bersih ITS 2026 dengan header biru pucat & garis halus.
 export function DataTable<T>({ columns, rows, getRowKey, isLoading, emptyText, sort, onSortChange, onRowClick }: DataTableProps<T>) {
   return (
-    <div className="overflow-x-auto rounded-panel border border-garis bg-permukaan">
+    <div className="overflow-x-auto rounded-panel border border-garis bg-permukaan shadow-[0_1px_4px_rgba(18,123,190,0.06)]">
       <table className="w-full text-left text-[15px]">
-        <thead>
+        <thead className="bg-its-biru-pucat/80">
           <tr>
             {columns.map((col) => (
               <KepalaKolom key={col.header} col={col} sort={sort} onSortChange={onSortChange} />
@@ -40,7 +38,7 @@ export function DataTable<T>({ columns, rows, getRowKey, isLoading, emptyText, s
               <tr key={n} className="border-t border-garis" aria-hidden="true">
                 {columns.map((col) => (
                   <td key={col.header} className="px-4 py-3.5">
-                    <span className="block h-4 rounded-kecil bg-garis motion-safe:animate-pulse" />
+                    <span className="block h-4 rounded-kecil bg-garis/80 motion-safe:animate-pulse" />
                   </td>
                 ))}
               </tr>
@@ -48,7 +46,7 @@ export function DataTable<T>({ columns, rows, getRowKey, isLoading, emptyText, s
 
           {!isLoading && rows.length === 0 && (
             <tr className="border-t border-garis">
-              <td colSpan={columns.length} className="px-4 py-8 text-center text-redup">
+              <td colSpan={columns.length} className="px-4 py-10 text-center text-redup">
                 {emptyText}
               </td>
             </tr>
@@ -59,10 +57,10 @@ export function DataTable<T>({ columns, rows, getRowKey, isLoading, emptyText, s
               <tr
                 key={getRowKey(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={`border-t border-garis ${onRowClick ? 'cursor-pointer hover:bg-latar/60' : ''}`}
+                className={`border-t border-garis transition-colors ${onRowClick ? 'cursor-pointer hover:bg-its-biru-pucat/45' : 'hover:bg-latar/60'}`}
               >
                 {columns.map((col) => (
-                  <td key={col.header} className="px-4 py-3 align-top">
+                  <td key={col.header} className="px-4 py-3.5 align-middle">
                     {col.render(row)}
                   </td>
                 ))}
@@ -80,7 +78,7 @@ function KepalaKolom<T>({ col, sort, onSortChange }: {
   sort?: { by: SortField; order: SortOrder }
   onSortChange?: (by: SortField) => void
 }) {
-  const kelas = 'px-4 py-3 text-sm font-bold whitespace-nowrap text-redup'
+  const kelas = 'px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] whitespace-nowrap text-its-biru-tua/85'
   if (!col.sortKey || !onSortChange) return <th scope="col" className={kelas}>{col.header}</th>
 
   const aktif = sort?.by === col.sortKey
@@ -94,10 +92,10 @@ function KepalaKolom<T>({ col, sort, onSortChange }: {
       <button
         type="button"
         onClick={() => onSortChange(sortKey)}
-        className={`inline-flex items-center gap-1.5 rounded-kecil hover:text-tinta ${aktif ? 'text-tinta' : ''}`}
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-kecil transition-colors hover:text-its-biru ${aktif ? 'text-its-biru' : ''}`}
       >
         {col.header}
-        <span aria-hidden="true" className="text-xs">{panah}</span>
+        <span aria-hidden="true" className="text-[11px]">{panah}</span>
       </button>
     </th>
   )

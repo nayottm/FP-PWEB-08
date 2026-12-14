@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 // React Router v8: RouterProvider untuk browser diambil dari 'react-router/dom'.
 import { RouterProvider } from 'react-router/dom'
 import { AuthProvider } from './auth/AuthContext'
-// Huruf Libre Franklin dari paket @fontsource (ikut ter-build, tidak butuh internet saat demo).
-import '@fontsource-variable/libre-franklin'
+// Huruf resmi Work Sans (ITS Brand Guideline 2026) dari @fontsource agar ikut ter-build offline.
+import '@fontsource-variable/work-sans'
 import './index.css'
 import { router } from './routes'
 

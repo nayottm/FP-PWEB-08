@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
+import { ItsKeyGraphicMotif, ItsKeyGraphicPattern, ItsTechnoShield, ItsWordmark } from '../components/brand/ItsBrand'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { TOMBOL } from '../components/tombol'
 import { api } from '../lib/api'
@@ -9,8 +10,9 @@ import { DevRoleSwitcher } from '../mock/DevRoleSwitcher'
 import { PATHS } from '../paths'
 import type { LoginRequest, LoginResponse } from '../types/api'
 
-// Halaman /login (milik D). Gaya: tata letak ala Anduril (judul raksasa, label kecil kapital, garis tipis),
-// warna tetap tema tim. Alur: isi form → POST /auth/login → login() dari useAuth → pindah halaman sesuai peran.
+// Halaman /login bertema resmi ITS Brand Guideline 2026:
+// Panel hero dominan Biru Tua Lambang (#127BBE) dengan Key Graphic ITS & aksen Kuning Tua (#FDBB16),
+// berdampingan dengan panel formulir putih bersih.
 export function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
@@ -20,7 +22,7 @@ export function LoginPage() {
   const [memproses, setMemproses] = useState(false)
 
   async function kirim(e: FormEvent) {
-    e.preventDefault() // cegah browser me-reload halaman saat form dikirim
+    e.preventDefault()
     setError(null)
     setMemproses(true)
     try {
@@ -28,8 +30,7 @@ export function LoginPage() {
         method: 'POST',
         body: { email, password } satisfies LoginRequest,
       })
-      login(hasil) // tulis ke localStorage (buku catatan) dan state (papan tulis)
-      // Koordinator langsung ke dashboard; mahasiswa dan dosen ke daftar pendaftaran.
+      login(hasil)
       navigate(hasil.user.role === 'KOORDINATOR' ? PATHS.dashboard : PATHS.pendaftaranList, { replace: true })
     } catch (err) {
       setError(err instanceof ApiError ? err : new ApiError(0, 'Terjadi kesalahan'))
@@ -37,46 +38,104 @@ export function LoginPage() {
     }
   }
 
-  const label = 'text-xs font-semibold uppercase tracking-[0.04em] text-redup'
-  const input = 'h-11 w-full border-b-2 border-batas bg-transparent px-0 text-lg text-tinta outline-offset-4 focus:border-stempel'
+  const label = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
+  const input =
+    'h-11 w-full rounded-kontrol border border-batas bg-latar/50 px-3.5 text-base text-tinta transition-colors placeholder:text-redup/60 focus:border-its-biru focus:bg-permukaan'
 
   return (
-    <div className="grid min-h-dvh md:grid-cols-[1.2fr_1fr]">
-      {/* Panel judul: huruf raksasa rapat + metadata mono, seperti hero Anduril. */}
-      <section className="flex flex-col justify-between gap-10 bg-stempel p-6 text-stempel-teks md:p-10">
-        <p className="font-mono text-xs uppercase tracking-[0.04em] text-stempel-muda">
-          Sistem Informasi Kerja Praktik · DTI ITS
-        </p>
-        <div>
-          <p className="text-[clamp(4rem,14vw,11rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">SIKAP</p>
-          <p className="mt-4 max-w-md text-lg leading-snug text-stempel-muda">
-            Pendaftaran, penempatan, dan monitoring KP dalam satu tempat.
+    <div className="grid min-h-dvh bg-permukaan md:grid-cols-[1.22fr_1fr]">
+      {/* Panel Hero ITS: Biru Tua Lambang (#127BBE) + Key Graphic ITS + aksen Kuning Tua (#FDBB16) */}
+      <section className="relative flex flex-col justify-between gap-10 overflow-hidden bg-gradient-to-br from-its-biru via-its-biru to-[#0D639B] p-6 text-white md:p-12">
+        {/* Garis puncak Kuning Tua ITS */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-its-kuning" aria-hidden="true" />
+
+        {/* Pola Key Graphic ITS di separuh bawah (terinspirasi Booth Kreasi PDF halaman 42) */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] overflow-hidden [mask-image:linear-gradient(to_top,black_30%,transparent_100%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern
+            varian="outline"
+            ukuran={74}
+            className="h-full w-full text-white opacity-[0.14]"
+          />
+        </div>
+
+        {/* Dekorasi pendaran Biru Muda Lambang (#75BDE0) halus */}
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-its-biru-muda/25 blur-3xl"
+          aria-hidden="true"
+        />
+
+        {/* Header Logo ITS Resmi (identitas umum ITS, monokrom putih di atas biru) */}
+        <div className="relative z-10 flex items-center gap-3.5">
+          <ItsTechnoShield varian="putih" className="h-12 w-auto" />
+          <div className="flex flex-col leading-none">
+            <ItsWordmark className="h-6 w-auto text-white" />
+            <span
+              className="mt-1.5 text-[11px] leading-tight tracking-[0.04em] text-white/95"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              Institut Teknologi Sepuluh Nopember
+            </span>
+          </div>
+        </div>
+
+        {/* Judul Utama SIKAP */}
+        <div className="relative z-10 my-auto py-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.06em] uppercase backdrop-blur-xs">
+            <span className="size-2 rounded-full bg-its-kuning" aria-hidden="true" />
+            Sistem Informasi Kerja Praktik
+          </div>
+
+          <p className="mt-4 text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-white">
+            SIKAP
+          </p>
+
+          <div className="mt-4 h-1 w-16 rounded-full bg-its-kuning" aria-hidden="true" />
+
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-stempel-muda">
+            Pendaftaran, penempatan mitra, dan monitoring kerja praktik dalam satu portal terpadu.
           </p>
         </div>
-        <ol className="grid grid-cols-3 border-t border-stempel-muda/40 font-mono text-xs uppercase tracking-[0.04em]">
+
+        {/* 3 Tahap Alur Kerja Praktik */}
+        <ol className="relative z-10 grid grid-cols-3 border-t border-white/25 pt-4 text-xs font-semibold uppercase tracking-[0.06em]">
           {['Daftar', 'Diterima', 'Berjalan'].map((tahap, i) => (
-            <li key={tahap} className="border-r border-stempel-muda/40 pt-3 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3">
-              <span className="block text-stempel-muda">0{i + 1}</span>
-              {tahap}
+            <li
+              key={tahap}
+              className="border-r border-white/20 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3"
+            >
+              <span className="block font-mono text-sm font-bold text-its-kuning">0{i + 1}</span>
+              <span className="mt-0.5 block text-white/95">{tahap}</span>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Panel formulir */}
-      <main className="flex items-center p-6 md:p-12">
+      {/* Panel Formulir Putih Bersih */}
+      <main className="flex items-center justify-center bg-permukaan p-6 md:p-12">
         <div className="grid w-full max-w-sm gap-8">
           <div>
-            <p className={label}>Masuk</p>
-            <h1 className="mt-1 text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Selamat datang</h1>
+            <div className="inline-flex items-center gap-2 text-its-biru">
+              <ItsKeyGraphicMotif varian="outline" className="size-5" />
+              <p className="text-xs font-bold uppercase tracking-[0.08em]">Masuk Portal</p>
+            </div>
+            <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
+              Selamat datang
+            </h1>
+            <p className="mt-1.5 text-sm text-redup">
+              Masuk menggunakan akun terdaftar untuk mengakses layanan Kerja Praktik ITS.
+            </p>
           </div>
 
-          <form onSubmit={kirim} className="grid gap-6" noValidate>
-            <label className="grid gap-1">
+          <form onSubmit={kirim} className="grid gap-5" noValidate>
+            <label className="grid gap-1.5">
               <span className={label}>Email</span>
               <input
                 type="email"
                 autoComplete="username"
+                placeholder="nama@its.ac.id"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -84,11 +143,12 @@ export function LoginPage() {
               />
             </label>
 
-            <label className="grid gap-1">
+            <label className="grid gap-1.5">
               <span className={label}>Password</span>
               <input
                 type="password"
                 autoComplete="current-password"
+                placeholder="Masukkan password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -98,15 +158,21 @@ export function LoginPage() {
 
             <ErrorAlert error={error} />
 
-            <button type="submit" disabled={memproses} className={`${TOMBOL.utama} w-full`}>
+            <button type="submit" disabled={memproses} className={`${TOMBOL.utama} mt-1 w-full`}>
               {memproses ? 'Memproses…' : 'Masuk →'}
             </button>
           </form>
 
-          {/* Akun contoh milik C, hanya tampil selama mock aktif. Password semua akun mock: "password". */}
-          <div className="border-t border-garis pt-6">
-            <DevRoleSwitcher />
-          </div>
+          {/* Akun contoh hanya tampil selama mock aktif. Password semua akun mock: "password". */}
+          {import.meta.env.VITE_USE_MOCK === 'true' && (
+            <div className="rounded-panel border border-garis bg-latar/80 p-4">
+              <DevRoleSwitcher />
+            </div>
+          )}
+
+          <p className="text-center text-xs text-redup/80">
+            © 2026 Institut Teknologi Sepuluh Nopember
+          </p>
         </div>
       </main>
     </div>
