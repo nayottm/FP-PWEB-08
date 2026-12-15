@@ -7,6 +7,7 @@ import * as dashboard from './mockDashboard'
 import * as logbook from './mockLogbook'
 import * as mitra from './mockMitra'
 import * as pendaftaran from './mockPendaftaran'
+import * as users from './mockUsers'
 
 // Pengganti backend selama VITE_USE_MOCK=true. Dipanggil dari api(), bukan dari halaman.
 // Menjawab method + path yang sama dengan KONTRAK-API.md dan melempar ApiError yang sama,
@@ -39,9 +40,13 @@ export async function mockApi(
 
   if (method === 'PATCH' && sumber === 'logbook' && idTeks !== undefined) return logbook.reviewLogbook(id, b, user)
 
-  // ===== Bagian D: CRUD mitra dan dashboard, hanya koordinator =====
-  if (sumber === 'mitra' || sumber === 'dashboard') {
+  // ===== Mitra, dashboard, dan manajemen akun: hanya koordinator =====
+  if (sumber === 'mitra' || sumber === 'dashboard' || sumber === 'users') {
     if (user.role !== 'KOORDINATOR') throw new ApiError(403, 'Hanya koordinator')
+    if (sumber === 'users' && idTeks === undefined) {
+      if (method === 'GET') return users.daftarUser(query)
+      if (method === 'POST') return users.buatUser(b)
+    }
     if (method === 'GET' && path === '/dashboard/ringkasan') return dashboard.ringkasan(query)
     if (sumber === 'mitra' && idTeks === undefined) {
       if (method === 'GET') return mitra.daftarMitra(query)
@@ -78,8 +83,10 @@ export async function mockApi(
 }
 
 function login(body: LoginRequest): LoginResponse {
-  const user = db.users.find((u) => u.email === body?.email)
-  if (!user || body.password !== PASSWORD_CONTOH) throw new ApiError(401, 'Email atau password salah')
+  const email = (body?.email ?? '').trim().toLowerCase()
+  const user = db.users.find((u) => u.email.toLowerCase() === email)
+  const expected = user ? (db.passwords[user.email.toLowerCase()] ?? PASSWORD_CONTOH) : PASSWORD_CONTOH
+  if (!user || body?.password !== expected) throw new ApiError(401, 'Email atau password salah')
   return { token: `mock-token-${user.id}`, user: { ...user } }
 }
 

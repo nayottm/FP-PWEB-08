@@ -20,6 +20,7 @@ export const MENU_PER_ROLE: Record<Role, MenuItem[]> = {
     { label: 'Dashboard', to: PATHS.dashboard, ikon: 'grafik' },
     { label: 'Pendaftaran', to: PATHS.pendaftaranList, ikon: 'berkas' },
     { label: 'Mitra', to: PATHS.mitraList, ikon: 'gedung' },
+    { label: 'Pengguna', to: PATHS.penggunaList, ikon: 'orang' },
   ],
   DOSEN: [
     { label: 'Mahasiswa bimbingan', to: PATHS.pendaftaranList, ikon: 'orang' },

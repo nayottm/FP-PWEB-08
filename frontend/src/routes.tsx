@@ -9,6 +9,8 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PendaftaranDetailPage } from './pages/pendaftaran/PendaftaranDetailPage'
 import { PendaftaranFormPage } from './pages/pendaftaran/PendaftaranFormPage'
 import { PendaftaranListPage } from './pages/pendaftaran/PendaftaranListPage'
+import { PenggunaFormPage } from './pages/pengguna/PenggunaFormPage'
+import { PenggunaListPage } from './pages/pengguna/PenggunaListPage'
 import { PATHS } from './paths'
 import type { Role } from './types/api'
 
@@ -44,6 +46,10 @@ export const routes: RouteObject[] = [
       // "/mitra/baru" tambahan di luar brief §8 (formulir tambah), memakai ulang formulir ubah.
       { path: PATHS.mitraBaru, element: <RequireRole roles={['KOORDINATOR']}><MitraFormPage mode="baru" /></RequireRole> },
       { path: PATHS.mitraEdit, element: <RequireRole roles={['KOORDINATOR']}><MitraFormPage mode="ubah" /></RequireRole> },
+
+      // ===== Manajemen akun (khusus koordinator) =====
+      { path: PATHS.penggunaList, element: <RequireRole roles={['KOORDINATOR']}><PenggunaListPage /></RequireRole> },
+      { path: PATHS.penggunaBaru, element: <RequireRole roles={['KOORDINATOR']}><PenggunaFormPage /></RequireRole> },
 
       // Alamat lain yang tidak terdaftar.
       { path: '*', element: <NotFoundPage /> },

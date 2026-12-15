@@ -10,6 +10,8 @@ export const PATHS = {
   mitraList: '/mitra',
   mitraBaru: '/mitra/baru',
   mitraEdit: '/mitra/:id/edit',
+  penggunaList: '/pengguna',
+  penggunaBaru: '/pengguna/baru',
 } as const
 
 /** Path detail satu pendaftaran, mis. detailPath(7) → "/pendaftaran/7". */

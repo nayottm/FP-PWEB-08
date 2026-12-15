@@ -40,6 +40,16 @@ export interface AuthUser {
 export interface LoginRequest { email: string; password: string }
 export interface LoginResponse { token: string; user: AuthUser } // ⚠ AMBIGU: brief hanya "mengembalikan JWT berisi role"
 
+export interface UserAkun extends AuthUser { createdAt?: string }
+export type RoleBuatAkun = 'MAHASISWA' | 'DOSEN'
+export interface CreateUserInput {
+  nama: string
+  role: RoleBuatAkun
+  nrpNip: string
+  email: string
+  password: string
+}
+
 // ===== Ringkasan entitas yang ditanam (embedded) =====
 export interface UserRingkas { id: Id; nama: string; nrpNip: string }
 export interface MitraRingkas { id: Id; nama: string }
