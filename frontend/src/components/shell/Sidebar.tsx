@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { DevRoleSwitcher } from '../../mock/DevRoleSwitcher'
 import type { AuthUser } from '../../types/api'
-import { ItsLogo } from '../brand/ItsBrand'
+import { ItsKeyGraphicPattern, ItsLogo } from '../brand/ItsBrand'
 import { Ikon } from './Ikon'
 import type { MenuItem } from './menu'
 import { Pengguna } from './Pengguna'
@@ -23,14 +23,20 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
   return (
     <aside
       id="menu-utama"
-      className={`${posisiHp} flex-col gap-6 overflow-x-hidden overflow-y-auto bg-its-biru px-4 pt-5 pb-5 text-stempel-teks md:sticky md:top-0 md:flex md:h-dvh md:w-[264px] md:shrink-0`}
+      className={`${posisiHp} flex-col gap-6 overflow-x-hidden overflow-y-auto bg-gradient-to-b from-its-biru via-its-biru to-[#0F6CA8] px-4 pt-5 pb-5 text-stempel-teks md:sticky md:top-0 md:flex md:h-dvh md:w-[264px] md:shrink-0`}
     >
-      {/* Logo resmi ITS di pelat putih, lalu nama aplikasi */}
-      <div className="pr-12 md:pr-0">
-        <div className="inline-block rounded-kontrol bg-white px-3 py-2">
-          <ItsLogo className="h-16 w-auto" />
-        </div>
-        <p className="mt-4 text-xl font-extrabold tracking-tight text-white">SIKAP</p>
+      {/* Motif Key Graphic ITS (batik) yang memudar ke atas di bagian bawah sidebar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-60 overflow-hidden [mask-image:linear-gradient(to_top,black_15%,transparent_100%)]"
+        aria-hidden="true"
+      >
+        <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-white opacity-[0.14]" />
+      </div>
+
+      {/* Logo resmi ITS versi putih (dari file asli), lalu nama aplikasi */}
+      <div className="relative pr-12 md:pr-0">
+        <ItsLogo putih className="h-auto w-full max-w-[220px]" />
+        <p className="mt-5 text-xl font-extrabold tracking-tight text-white">SIKAP</p>
         <p className="text-sm text-stempel-muda">Pendaftaran dan monitoring KP</p>
       </div>
 
@@ -46,7 +52,7 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
         </button>
       )}
 
-      <nav aria-label="Menu utama" className="border-t border-white/20 pt-4">
+      <nav aria-label="Menu utama" className="relative border-t border-white/20 pt-4">
         <ul className="grid gap-1">
           {items.map((m) => {
             const sedangAktif = m.to === aktif
@@ -70,7 +76,7 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
         </ul>
       </nav>
 
-      <div className="mt-auto grid gap-4 px-1.5 text-sm">
+      <div className="relative mt-auto grid gap-4 px-1.5 text-sm">
         {/* Pemilih akun contoh: hanya tampil saat mock aktif (VITE_USE_MOCK=true). */}
         <DevRoleSwitcher />
 

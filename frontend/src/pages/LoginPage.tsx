@@ -44,11 +44,9 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-dvh bg-permukaan md:grid-cols-[1.22fr_1fr]">
-      {/* Panel kiri: logo resmi ITS di pelat putih, nama aplikasi, satu kalimat fungsi */}
+      {/* Panel kiri: logo resmi ITS versi putih, nama aplikasi, satu kalimat fungsi */}
       <section className="flex flex-col justify-between gap-10 bg-its-biru p-6 text-white md:p-12">
-        <div className="inline-block self-start rounded-kontrol bg-white px-4 py-3">
-          <ItsLogo className="h-24 w-auto" />
-        </div>
+        <ItsLogo putih className="h-28 w-auto self-start md:h-40" />
 
         <div className="my-auto py-4">
           <p className="text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-white">
