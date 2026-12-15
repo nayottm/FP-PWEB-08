@@ -46,15 +46,9 @@ export function PenggunaListPage() {
   return (
     <div className="grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-garis pb-5">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-its-biru-pucat px-3 py-1 text-xs font-bold uppercase tracking-[0.06em] text-its-biru">
-            <span className="size-1.5 rounded-full bg-its-kuning" aria-hidden="true" />
-            Manajemen Akun
-          </span>
-          <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
-            <span className="tabular-nums">{data ? data.length : '–'}</span> Pengguna
-          </h1>
-        </div>
+        <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
+          <span className="tabular-nums">{data ? data.length : '–'}</span> Pengguna
+        </h1>
         <Link to={PATHS.penggunaBaru} className={TOMBOL.utama}>+ Tambah akun</Link>
       </header>
 
