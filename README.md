@@ -15,11 +15,75 @@
 | Kode | Anggota | Bagian | Dokumentasi |
 |---|---|---|---|
 | **A** | Abhista Athallah Dyfan | Database dan API data (mitra, dashboard) | [Bagian A di bawah](#bagian-a--database-dan-api-data) · [`backend/README.md`](backend/README.md) |
-| **B** | Ahmad Nayottama Juliansyah | API pendaftaran, aturan bisnis, transaksi | *(diisi B)* |
-| **C** | Anargya Shafa Setyadi Putra | Frontend alur pendaftaran | [`frontend/STATUS-C.md`](frontend/STATUS-C.md) |
-| **D** | Khalifa Suryadinata | Frontend dashboard, logbook, mitra, login | [`frontend/STATUS-D.md`](frontend/STATUS-D.md) |
+| **B** | Ahmad Nayottama Juliansyah | API pendaftaran, aturan bisnis, transaksi | [Bagian B di bawah](#bagian-b--api-pendaftaran-aturan-bisnis-transaksi) · [`docs/KONTRAK-API.md`](docs/KONTRAK-API.md) |
+| **C** | Anargya Shafa Setyadi Putra | Frontend alur pendaftaran | [Bagian C di bawah](#bagian-c--frontend-alur-pendaftaran) · [`frontend/STATUS-C.md`](frontend/STATUS-C.md) |
+| **D** | Khalifa Suryadinata | Frontend dashboard, logbook, mitra, login | [Bagian D di bawah](#bagian-d--frontend-dashboard-logbook-mitra-login) · [`frontend/STATUS-D.md`](frontend/STATUS-D.md) |
 
 Rincian tugas: [`PEMBAGIAN-TUGAS.md`](PEMBAGIAN-TUGAS.md) · Checklist: [`PROGRESS.md`](PROGRESS.md)
+
+---
+
+## Tentang SIKAP
+
+SIKAP mencatat kerja praktik (KP) mahasiswa dari awal sampai akhir: mahasiswa mendaftar ke 1–3 mitra, koordinator memeriksa dan menempatkan, dosen pembimbing memeriksa logbook mingguan lalu memberi nilai.
+
+```mermaid
+flowchart LR
+  A[Mahasiswa daftar] --> B[Diajukan]
+  B -->|koordinator verifikasi| C[Diverifikasi]
+  C -->|terima di satu mitra| D[Diterima]
+  D -->|mulai KP + dosen| E[Berjalan]
+  E -->|8 logbook disetujui + nilai| F[Selesai]
+  B -->|tolak berkas| X[Ditolak]
+  B -->|mahasiswa batal| Y[Dibatalkan]
+  D -->|batalkan penempatan| Y
+```
+
+## Menjalankan aplikasi lengkap
+
+**Prasyarat:** Node.js 20.19+ / 22.12+ / 24+, Docker Desktop (untuk PostgreSQL), Git.
+
+```bash
+# 1. Backend (terminal pertama)
+cd backend
+cp .env.example .env          # lalu isi JWT_SECRET dengan teks acak
+docker compose up -d
+npm install
+npx prisma migrate dev
+npx prisma db seed
+npm run dev                   # http://localhost:3000
+
+# 2. Frontend (terminal kedua)
+cd frontend
+npm install
+cp .env.example .env          # lalu ubah VITE_USE_MOCK=false agar memakai backend asli
+npm run dev                   # http://localhost:5173
+```
+
+Mau mencoba tampilan tanpa backend? Pakai `VITE_USE_MOCK=true`; detailnya di [`frontend/README.md`](frontend/README.md).
+
+### Akun demo (dari seed)
+
+Password semua akun: `password`.
+
+| Peran | Email | Untuk mencoba |
+|---|---|---|
+| Koordinator | `koordinator@sikap.test` | Dashboard, verifikasi, terima/tolak, mulai KP, kelola mitra |
+| Dosen | `agus@sikap.test`, `sari@sikap.test` | Periksa logbook, beri nilai |
+| Mahasiswa | `budi@sikap.test` sampai `kartika@sikap.test` | Daftar, ubah, batalkan, kirim logbook |
+
+Mahasiswa mana cocok untuk skenario mana ada di [`backend/README.md`](backend/README.md#data-seed).
+
+### Peta dokumentasi
+
+| Dokumen | Untuk siapa | Isi |
+|---|---|---|
+| [`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md) | Pengguna, penguji | Cara memakai aplikasi per peran, dengan screenshot |
+| [`docs/ARSITEKTUR.md`](docs/ARSITEKTUR.md) | Pengembang, dosen | Lapisan sistem, alur "Terima", status, penanganan balapan klik, keamanan |
+| [`docs/KONTRAK-API.md`](docs/KONTRAK-API.md) | Pengembang FE/BE | Semua endpoint, body, respons, kode error |
+| [`backend/README.md`](backend/README.md) | Pengembang backend | Instalasi, `.env`, seed, tes, troubleshooting |
+| [`frontend/README.md`](frontend/README.md) | Pengembang frontend | Mode mock/asli, struktur folder, cara mengubah tampilan |
+| [`frontend/PENJELASAN-C.md`](frontend/PENJELASAN-C.md) | Penilai bagian C | Fungsi file, alur data, tanya-jawab |
 
 ---
 
@@ -142,10 +206,62 @@ daftar masalah yang pernah muncul, dan catatan untuk anggota B ada di [`backend/
 <!-- Bagian berikut diisi anggota lain -->
 
 ## Bagian B — API Pendaftaran, Aturan Bisnis, Transaksi
-*(diisi Ahmad Nayottama Juliansyah)*
+
+**Penanggung jawab:** Ahmad Nayottama Juliansyah (5027251045)
+**Teknologi:** Express 5 · Prisma 7 (`$transaction`, update bersyarat) · JWT · bcryptjs
+
+> Bagian ini disusun dari kode yang ada di repo. Mohon dicek ulang oleh B.
+
+### Yang dibuat
+
+| Endpoint | Peran | File |
+|---|---|---|
+| `POST /auth/login` | publik | `src/services/auth.service.js` |
+| `GET/POST /pendaftaran`, `GET/PUT/DELETE /pendaftaran/:id` | sesuai peran | `src/services/pendaftaran.service.js`, `src/validators/pendaftaran.js` |
+| `POST /pendaftaran/:id/verifikasi`, `tolak`, `terima`, `tolak-mitra`, `mulai`, `batalkan-penempatan` | KOORDINATOR | `src/services/aksi.service.js` |
+| `POST /pendaftaran/:id/logbook`, `PATCH /logbook/:id`, `POST /pendaftaran/:id/selesai` | MAHASISWA / DOSEN | `src/services/logbook.service.js` |
+| `GET /dosen/options` | KOORDINATOR | `src/routes/dosen.routes.js` |
+
+Bentuk body dan respons tiap endpoint: [`docs/KONTRAK-API.md`](docs/KONTRAK-API.md).
+
+### Tiga aturan bisnis
+
+| Aturan | Arti | Cara dijaga |
+|---|---|---|
+| **R1** Alur status | Status hanya boleh pindah lewat jalur yang sah, oleh peran yang sah | `assertTransition(dari, ke, peran)` di `src/lib/transisi.js`: salah jalur 409, salah peran 403 |
+| **R2** Batas dari data tersimpan | Kuota > 0, maksimal 3 pilihan, satu pendaftaran aktif, minimal 8 logbook disetujui sebelum nilai | Dicek dari database di dalam transaksi, bukan dari isi request |
+| **R3** Tidak ada aksi ganda | Dua klik bersamaan tidak boleh sama-sama berhasil | `updateMany` dengan syarat status/kuota di `where`, lalu cek `count`; 0 baris berarti 409 |
+
+### Transaksi "Terima"
+
+Semua langkah di satu `prisma.$transaction`. Satu langkah gagal, semuanya dibatalkan.
+
+1. Ubah status `DIVERIFIKASI` ke `DITERIMA` hanya bila status masih `DIVERIFIKASI` (R3).
+2. Kurangi `sisaKuota` mitra hanya bila `sisaKuota > 0`; kalau 0 baris, 409 "Kuota penuh" (R2).
+3. Pilihan yang diterima menjadi `DITERIMA`, pilihan lain yang masih `MENUNGGU` menjadi `GUGUR`.
+4. Tulis `LogAktivitas`.
+
+Diagram urutannya ada di [`docs/ARSITEKTUR.md`](docs/ARSITEKTUR.md).
+
+### Bukti skenario
+
+`tests/pendaftaran.test.js`, 17 tes, semua lulus saat dijalankan berurutan (lihat catatan di [`backend/README.md`](backend/README.md#pengujian)):
+
+| Skenario | Nama tes |
+|---|---|
+| 1 Budi diterima di Mitra A | `skenario 1 (positif): Budi diterima di Mitra A → DITERIMA, kuota A −1, pilihan B GUGUR, log tercatat` |
+| 2 Kuota 0 | `skenario 2 (negatif, kuota): terima Citra di mitra kuota 0 → 409 "Kuota penuh"` |
+| 3 Terima ganda | `skenario 3 (negatif, ganda): terima ulang Budi / terima di B → 409` |
+| 4 Nilai saat logbook baru 5 | `skenario 4 (negatif, status): dosen memberi nilai saat logbook baru 5 → 409` |
+| 5 Batalkan penempatan | `skenario 5 (pembatalan): batalkan penempatan Budi → DIBATALKAN, kuota A +1` |
+| R3 Klik bersamaan | `R3: dua klik "terima" bersamaan → hanya satu berhasil, kuota berkurang tepat 1` |
+
+Skenario 6 (dashboard) diuji di `tests/api.test.js` milik A.
 
 ## Bagian C — Frontend Alur Pendaftaran
-*(diisi Anargya Shafa Setyadi Putra)*
+
+**Penanggung jawab:** Anargya Shafa Setyadi Putra (5027251081)
+**Teknologi:** React 19 · React Router · Tailwind CSS 4 · TypeScript · Vitest
 
 ### Yang dibuat
 
@@ -185,4 +301,39 @@ Ketiga halaman punya kondisi **memuat**, **kosong**, dan **error**. Komponen yan
 Penjelasan file, alur data tombol "Terima", dan tanya-jawab ada di [`frontend/PENJELASAN-C.md`](frontend/PENJELASAN-C.md); status rinci di [`frontend/STATUS-C.md`](frontend/STATUS-C.md).
 
 ## Bagian D — Frontend Dashboard, Logbook, Mitra, Login
-*(diisi Khalifa Suryadinata)*
+
+**Penanggung jawab:** Khalifa Suryadinata (5027251104)
+**Teknologi:** React 19 · React Router · Tailwind CSS 4 · TypeScript · Vitest
+
+> Bagian ini disusun dari kode yang ada di repo. Mohon dicek ulang oleh D.
+
+### Yang dibuat
+
+| Halaman | File | Isi |
+|---|---|---|
+| `/login` | `src/pages/LoginPage.tsx` | Masuk dengan email dan password; token disimpan di `localStorage` (`sikap.auth`). Koordinator diarahkan ke `/dashboard` |
+| `/dashboard` | `src/pages/dashboard/DashboardPage.tsx` | Total, jumlah per status, kuota per mitra, logbook tertinggal, 10 aktivitas terakhir. Filter mitra dan bidang. Diperbarui otomatis tiap 10 detik |
+| `/mitra`, `/mitra/baru`, `/mitra/:id/edit` | `src/pages/mitra/MitraListPage.tsx`, `MitraFormPage.tsx` | Cari dan filter mitra, tambah, ubah, hapus (khusus koordinator); error 400/409 tampil di samping field |
+| Panel logbook di detail pendaftaran | `src/pages/logbook/LogbookPanel.tsx` | Mahasiswa mengirim logbook mingguan dan mengirim ulang yang direvisi; dosen menyetujui/meminta revisi lalu memberi nilai |
+
+### Tampilan
+
+| Halaman | Screenshot |
+|---|---|
+| Login | [login](docs/gambar/login.png) |
+| Dashboard koordinator | [koordinator-dashboard](docs/gambar/koordinator-dashboard.png) |
+| Daftar mitra | [koordinator-mitra](docs/gambar/koordinator-mitra.png) |
+| Logbook mahasiswa | [mahasiswa-logbook](docs/gambar/mahasiswa-logbook.png) |
+| Dosen memeriksa logbook dan memberi nilai | [dosen-logbook-nilai](docs/gambar/dosen-logbook-nilai.png) |
+
+Screenshot diambil dengan data tiruan (`VITE_USE_MOCK=true`).
+
+### Tes otomatis
+
+| File | Jumlah | Isi |
+|---|---|---|
+| `src/mock/mockD.test.ts` | 15 | Aturan mock untuk dashboard, mitra, dan logbook mengikuti backend |
+| `src/pages/logbook/LogbookPanel.test.tsx` | 3 | Tampilan panel logbook per peran |
+
+Skenario 6 (angka dashboard dengan filter = jumlah di tabel pendaftaran) dibuktikan di backend, `tests/api.test.js`.
+Status rinci: [`frontend/STATUS-D.md`](frontend/STATUS-D.md).
