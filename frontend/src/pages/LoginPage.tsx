@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { ItsLogo } from '../components/brand/ItsBrand'
+import { ItsKeyGraphicPattern, ItsLogo } from '../components/brand/ItsBrand'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { TOMBOL } from '../components/tombol'
 import { api } from '../lib/api'
@@ -60,8 +60,21 @@ export function LoginPage() {
         <p className="border-t border-white/25 pt-4 text-sm text-stempel-muda">Institut Teknologi Sepuluh Nopember</p>
       </section>
 
-      {/* Panel Formulir Putih Bersih */}
-      <main className="flex items-center justify-center bg-permukaan p-6 md:p-12">
+      {/* Panel formulir putih dengan motif batik ITS abu-abu di sudut kanan atas dan kiri bawah.
+          isolate + -z-10: motif di atas latar putih, tapi di belakang formulir. */}
+      <main className="relative isolate flex items-center justify-center overflow-hidden bg-permukaan p-6 md:p-12">
+        <div
+          className="pointer-events-none absolute top-0 right-0 -z-10 h-80 w-[min(32rem,100%)] [mask-image:radial-gradient(ellipse_at_top_right,black_5%,transparent_70%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
+        </div>
+        <div
+          className="pointer-events-none absolute bottom-0 left-0 -z-10 h-80 w-[min(32rem,100%)] [mask-image:radial-gradient(ellipse_at_bottom_left,black_5%,transparent_70%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
+        </div>
         <div className="grid w-full max-w-sm gap-8">
           <div>
             <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
