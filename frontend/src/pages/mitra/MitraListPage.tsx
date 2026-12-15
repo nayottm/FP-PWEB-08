@@ -38,9 +38,7 @@ export function MitraListPage() {
     {
       header: 'Bidang',
       render: (m) => (
-        <span className="inline-flex rounded-full bg-its-biru-pucat px-2.5 py-0.5 text-xs font-semibold text-its-biru-tua">
-          {m.bidang}
-        </span>
+        <span className="text-tinta">{m.bidang}</span>
       ),
     },
     { header: 'Kota', render: (m) => <span className="text-tinta">{m.kota}</span> },
@@ -53,8 +51,7 @@ export function MitraListPage() {
         return (
           <div className="grid min-w-36 gap-1">
             <span className="font-mono text-sm whitespace-nowrap tabular-nums">
-              <span className="font-semibold text-tinta">{terisi}/{m.kuota}</span>{' '}
-              <span className="text-redup">·</span>{' '}
+              <span className="font-semibold text-tinta">{terisi}/{m.kuota}</span>{', '}
               <span className={penuh ? 'font-bold text-bahaya' : 'text-redup'}>
                 {penuh ? 'penuh' : `sisa ${m.sisaKuota}`}
               </span>
@@ -87,28 +84,24 @@ export function MitraListPage() {
 
   return (
     <div className="grid gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-garis pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-its-biru-pucat px-3 py-1 text-xs font-bold uppercase tracking-[0.06em] text-its-biru">
-            <span className="size-1.5 rounded-full bg-its-kuning" aria-hidden="true" />
-            Mitra KP
-          </span>
-          <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
+          <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
             <span className="tabular-nums">{data ? data.length : '–'}</span> Mitra
           </h1>
         </div>
-        <Link to={PATHS.mitraBaru} className={TOMBOL.utama}>+ Tambah mitra</Link>
+        <Link to={PATHS.mitraBaru} className={TOMBOL.utama}>Tambah mitra</Link>
       </header>
 
-      <div className="rounded-panel border border-garis bg-permukaan p-4 shadow-[0_1px_3px_rgba(18,123,190,0.05)]">
+      <div>
         <label className="grid max-w-md gap-1.5">
-          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-redup">Cari</span>
+          <span className="text-sm font-semibold text-redup">Cari</span>
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Nama, bidang, atau kota"
-            className="h-10 rounded-kontrol border border-batas bg-latar/40 px-3.5 text-sm text-tinta transition-colors placeholder:text-redup/60 focus:border-its-biru focus:bg-permukaan"
+            className="h-10 rounded-kontrol border border-batas bg-permukaan px-3.5 text-sm text-tinta transition-colors placeholder:text-redup/60 focus:border-its-biru focus:bg-permukaan"
           />
         </label>
       </div>

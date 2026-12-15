@@ -78,7 +78,7 @@ function KepalaKolom<T>({ col, sort, onSortChange }: {
   sort?: { by: SortField; order: SortOrder }
   onSortChange?: (by: SortField) => void
 }) {
-  const kelas = 'px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] whitespace-nowrap text-its-biru-tua/85'
+  const kelas = 'px-4 py-3 text-sm font-bold whitespace-nowrap text-its-biru-tua'
   if (!col.sortKey || !onSortChange) return <th scope="col" className={kelas}>{col.header}</th>
 
   const aktif = sort?.by === col.sortKey

@@ -14,9 +14,9 @@ import type { MitraOption, Paginated, PendaftaranListQuery, PendaftaranRingkas, 
 import { adaFilter, gantiFilter, gantiSort, parseListQuery, toSearchParams } from './listQuery'
 
 const SEMUA_STATUS: StatusPendaftaran[] = ['DIAJUKAN', 'DIVERIFIKASI', 'DITERIMA', 'BERJALAN', 'SELESAI', 'DITOLAK', 'DIBATALKAN']
-const LABEL = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
+const LABEL = 'text-sm font-semibold text-redup'
 const KONTROL =
-  'h-10 rounded-kontrol border border-batas bg-latar/40 px-3 text-sm text-tinta transition-colors focus:border-its-biru focus:bg-permukaan'
+  'h-10 rounded-kontrol border border-batas bg-permukaan px-3 text-sm text-tinta transition-colors focus:border-its-biru'
 
 // /pendaftaran (semua peran). Backend yang membatasi isi: mahasiswa hanya miliknya, dosen hanya bimbingannya.
 // Filter, urutan, dan halaman disimpan di URL (lihat listQuery.ts), jadi bisa di-refresh dan dibagikan.
@@ -71,25 +71,21 @@ export function PendaftaranListPage() {
 
   return (
     <div className="grid gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-garis pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-its-biru-pucat px-3 py-1 text-xs font-bold uppercase tracking-[0.06em] text-its-biru">
-            <span className="size-1.5 rounded-full bg-its-kuning" aria-hidden="true" />
-            Kerja Praktik
-          </span>
-          <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
-            Daftar Pendaftaran
+          <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
+            Daftar pendaftaran
           </h1>
           <p className="mt-1 text-sm text-redup tabular-nums" aria-live="polite">
             {data ? `${data.total} pendaftaran${adaFilter(query) ? ' cocok dengan filter' : ''}` : 'Memuat…'}
           </p>
         </div>
         {user?.role === 'MAHASISWA' && (
-          <Link to={PATHS.pendaftaranBaru} className={TOMBOL.utama}>+ Daftar KP baru</Link>
+          <Link to={PATHS.pendaftaranBaru} className={TOMBOL.utama}>Daftar KP baru</Link>
         )}
       </header>
 
-      <div className="flex flex-wrap items-end gap-4 rounded-panel border border-garis bg-permukaan p-4 shadow-[0_1px_3px_rgba(18,123,190,0.05)]">
+      <div className="flex flex-wrap items-end gap-4 border-y border-garis py-4">
         {/* key: kotak cari diisi ulang dari URL saat filter dihapus atau tombol Back ditekan. */}
         <KotakCari key={query.q ?? ''} awal={query.q ?? ''} onCari={(q) => pakai(gantiFilter(query, { q }))} />
 

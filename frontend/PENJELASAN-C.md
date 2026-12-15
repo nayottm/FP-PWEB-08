@@ -22,10 +22,10 @@ Nomor baris berlaku per 2026-12-15; kalau file berubah, cari nama fungsinya.
 ## 2. Alur data: koordinator menekan "Terima di PT Nusantara Digital"
 
 ```
-Klik tombol "Terima di PT Nusantara Digital"           (PendaftaranDetailPage.tsx ±baris 368)
+Klik tombol "Terima di PT Nusantara Digital"           (PendaftaranDetailPage.tsx ±baris 365)
   → ConfirmButton menampilkan "Ya / Batal"             (components/ConfirmButton.tsx)
   → Ya → jalankan(pesan, () => api('/pendaftaran/18/terima', { method:'POST', body:{ mitraId:1 } }))
-                                                        (PendaftaranDetailPage.tsx baris 37)
+                                                        (PendaftaranDetailPage.tsx baris 38)
   → api() menambah header Authorization: Bearer <token> (lib/api.ts)
   → Backend: routes/pendaftaran.routes.js → hanya KOORDINATOR
   → services/aksi.service.js terima():
@@ -67,10 +67,10 @@ Kalau gagal (misalnya 409 karena koordinator lain sudah menekan lebih dulu), `ja
 | Teks saat tabel kosong | `PendaftaranListPage.tsx` baris 199 (`teksKosong`) |
 | Siapa boleh memfilter per mitra | `PendaftaranListPage.tsx` baris 32 (`bisaFilterMitra`) |
 | Tombol apa muncul di status apa | `src/pages/pendaftaran/aksi.ts` baris 16 (`getAksi`) |
-| Kalimat konfirmasi tombol aksi | `PendaftaranDetailPage.tsx` fungsi `PanelAksi` (baris 131) dan baris ±368 (Terima/Tolak mitra) |
-| Form Mulai KP (dosen, tanggal) | `PendaftaranDetailPage.tsx` fungsi `FormMulai` (baris 228) |
-| Kapan panel logbook tampil | `PendaftaranDetailPage.tsx` baris 60 (`tampilLogbook`) |
-| Teks di riwayat aktivitas | `PendaftaranDetailPage.tsx` baris 393 (`LABEL_AKSI`) |
+| Kalimat konfirmasi tombol aksi | `PendaftaranDetailPage.tsx` fungsi `PanelAksi` (baris 130) dan baris ±365 (Terima/Tolak mitra) |
+| Form Mulai KP (dosen, tanggal) | `PendaftaranDetailPage.tsx` fungsi `FormMulai` (baris 227) |
+| Kapan panel logbook tampil | `PendaftaranDetailPage.tsx` baris 59 (`tampilLogbook`) |
+| Teks di riwayat aktivitas | `components/warnaStatus.ts` baris 24 (`LABEL_AKSI`, dipakai juga oleh dashboard) |
 | Format tanggal | `src/lib/tanggal.ts` |
 | Kalimat petunjuk di kotak error | `src/components/ErrorAlert.tsx` baris 5 (`petunjuk`) |
 

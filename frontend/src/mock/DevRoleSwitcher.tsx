@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
+import { LABEL_ROLE } from '../components/shell/menu'
 import { PATHS } from '../paths'
 import type { AuthUser } from '../types/api'
 import usersJson from './data/users.json'
@@ -23,7 +24,7 @@ export function DevRoleSwitcher() {
 
   return (
     <label className="grid gap-1.5 text-xs font-semibold">
-      <span className="uppercase tracking-[0.06em] opacity-85">Akun contoh (mock):</span>
+      <span className="opacity-90">Akun contoh (mock)</span>
       <select
         value={user?.id ?? ''}
         onChange={(e) => pilihAkun(Number(e.target.value))}
@@ -31,7 +32,7 @@ export function DevRoleSwitcher() {
       >
         <option value="" disabled>Pilih akun…</option>
         {akunContoh.map((u) => (
-          <option key={u.id} value={u.id}>{u.nama} · {u.role}</option>
+          <option key={u.id} value={u.id}>{u.nama} ({LABEL_ROLE[u.role]})</option>
         ))}
       </select>
     </label>

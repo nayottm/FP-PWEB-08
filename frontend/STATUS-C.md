@@ -55,6 +55,6 @@
 
 | Ke | Catatan |
 |---|---|
-| **B** | Nama aksi di `LogAktivitas` dipetakan ke teks di `PendaftaranDetailPage.tsx` (`LABEL_AKSI`). Kalau menambah aksi baru, tambahkan juga di sana; kalau lupa, kodenya tampil apa adanya |
+| **B** | Nama aksi di `LogAktivitas` dipetakan ke teks di `components/warnaStatus.ts` (`LABEL_AKSI`). Kalau menambah aksi baru, tambahkan juga di sana; kalau lupa, kodenya tampil apa adanya |
 | **D** | `LogbookPanel` dipasang di detail saat status Berjalan/Selesai, dengan `onBerubah={reload}` |
 | **Semua** | `ErrorAlert` punya prop baru opsional `saran` untuk mengganti teks petunjuk bawaan. Pemakaian lama tidak berubah |

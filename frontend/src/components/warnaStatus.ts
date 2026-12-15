@@ -19,6 +19,22 @@ export const LABEL_STATUS: Record<SemuaStatus, string> = {
   REVISI: 'Perlu revisi',
 }
 
+// Kalimat untuk nilai `aksi` di LogAktivitas (nama sama dengan backend aksi.service.js).
+// Dipakai di riwayat halaman detail dan daftar aktivitas dashboard.
+export const LABEL_AKSI: Record<string, string> = {
+  DIBUAT: 'Mendaftar',
+  UBAH: 'Mengubah pilihan mitra',
+  BATALKAN: 'Membatalkan pendaftaran',
+  VERIFIKASI: 'Memverifikasi berkas',
+  TOLAK_BERKAS: 'Menolak berkas',
+  TERIMA: 'Menerima di mitra',
+  TOLAK_MITRA: 'Menolak pilihan mitra',
+  TOLAK_SEMUA: 'Menolak pilihan terakhir (semua pilihan ditolak)',
+  MULAI: 'Memulai KP',
+  BATALKAN_PENEMPATAN: 'Membatalkan penempatan',
+  SELESAI: 'Memberi nilai akhir',
+}
+
 // Kelas warna per status (UI.md §2.2). Aktif = berisi; final = garis putus-putus tanpa isi.
 // Nama kelas ditulis UTUH (bukan `bg-st-${nada}`) karena Tailwind hanya membuat kelas yang tertulis lengkap.
 export const WARNA_STATUS: Record<SemuaStatus, string> = {

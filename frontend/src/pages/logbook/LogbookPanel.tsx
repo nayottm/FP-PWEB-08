@@ -11,7 +11,7 @@ import type { Logbook, LogbookInput, NilaiInput, PendaftaranDetail, ReviewLogboo
 //   <LogbookPanel detail={data} onBerubah={reload} />
 // Mahasiswa pemilik: isi logbook mingguan. Dosen pembimbing: setujui/minta revisi + beri nilai akhir.
 const MIN_DISETUJUI = 8
-const LABEL = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
+const LABEL = 'text-sm font-semibold text-tinta'
 
 export function LogbookPanel({ detail, onBerubah }: { detail: PendaftaranDetail; onBerubah: () => void }) {
   const { user } = useAuth()
@@ -22,21 +22,15 @@ export function LogbookPanel({ detail, onBerubah }: { detail: PendaftaranDetail;
   const persenProgress = Math.min(100, (disetujui / MIN_DISETUJUI) * 100)
 
   return (
-    <section
-      aria-labelledby="judul-logbook"
-      className="grid gap-6 rounded-panel border border-garis bg-permukaan p-5 shadow-[0_1px_4px_rgba(18,123,190,0.06)] md:p-6"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-garis pb-4">
+    <section aria-labelledby="judul-logbook" className="grid gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-its-biru-tua pb-2">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-its-biru-pucat px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-its-biru">
-            Monitoring Mingguan
-          </span>
-          <h2 id="judul-logbook" className="mt-1.5 text-xl font-bold text-its-biru-tua">Logbook</h2>
+          <h2 id="judul-logbook" className="text-xl font-bold text-its-biru-tua">Logbook mingguan</h2>
         </div>
 
         <div className="grid min-w-36 justify-items-end gap-1.5">
           <p className="text-right">
-            <span className={LABEL}>Disetujui</span>
+            <span className="text-sm text-redup">Disetujui</span>
             <span className="block text-3xl leading-none font-extrabold tracking-[-0.02em] text-its-biru-tua tabular-nums">
               {disetujui}<span className="font-semibold text-redup">/{MIN_DISETUJUI}</span>
             </span>
@@ -51,7 +45,7 @@ export function LogbookPanel({ detail, onBerubah }: { detail: PendaftaranDetail;
       </div>
 
       {detail.logbook.length === 0 ? (
-        <p className="rounded-kontrol bg-latar/70 px-4 py-5 text-center text-sm text-redup">Belum ada logbook.</p>
+        <p className="py-2 text-sm text-redup">Belum ada logbook.</p>
       ) : (
         <ol className="grid divide-y divide-garis">
           {detail.logbook.map((l) => (
@@ -69,13 +63,12 @@ export function LogbookPanel({ detail, onBerubah }: { detail: PendaftaranDetail;
       {pembimbing && berjalan && <FormNilai detail={detail} disetujui={disetujui} onBerubah={onBerubah} />}
 
       {detail.nilaiAkhir !== null && (
-        <div className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-panel bg-gradient-to-r from-its-biru to-[#0E649C] px-5 py-4 text-white">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-its-kuning" aria-hidden="true" />
-          <div className="pl-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-stempel-muda">Nilai akhir</span>
-            <p className="text-sm text-white/90">Evaluasi akhir Kerja Praktik oleh dosen pembimbing</p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-garis pt-4">
+          <div>
+            <p className="font-bold text-its-biru-tua">Nilai akhir</p>
+            <p className="text-sm text-redup">Dari dosen pembimbing</p>
           </div>
-          <span className="block text-5xl leading-none font-extrabold tracking-[-0.02em] text-white tabular-nums">
+          <span className="block text-5xl leading-none font-extrabold tracking-[-0.02em] text-its-biru-tua tabular-nums">
             {detail.nilaiAkhir}
           </span>
         </div>
@@ -104,11 +97,9 @@ function BarisLogbook({ logbook: l, bisaReview, onBerubah }: { logbook: Logbook;
   }
 
   return (
-    <li className="grid gap-3 py-4 first:pt-1 last:pb-1 md:grid-cols-[7.5rem_1fr_auto]">
+    <li className="grid gap-3 py-4 md:grid-cols-[7.5rem_1fr_auto]">
       <div>
-        <span className="inline-flex rounded-kecil bg-its-biru-pucat px-2.5 py-1 font-mono text-xs font-bold text-its-biru-tua">
-          MINGGU {String(l.mingguKe).padStart(2, '0')}
-        </span>
+        <span className="font-bold text-its-biru-tua">Minggu {l.mingguKe}</span>
       </div>
       <div className="grid gap-1.5">
         <p className="whitespace-pre-line text-tinta">{l.kegiatan}</p>

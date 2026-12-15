@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { PATHS } from '../paths'
-import { ItsKeyGraphicMotif, ItsTechnoShield } from './brand/ItsBrand'
+import { ItsLogo } from './brand/ItsBrand'
 import { Ikon } from './shell/Ikon'
 import { inisial, MENU_PER_ROLE, menuAktif } from './shell/menu'
 import { Pengguna } from './shell/Pengguna'
@@ -80,18 +80,8 @@ export function AppLayout() {
 
           {/* Identitas ringkas pada layar HP */}
           <div className="flex items-center gap-2 md:hidden">
-            <ItsTechnoShield varian="biru" className="h-7 w-auto" />
+            <ItsLogo className="h-9 w-auto" />
             <span className="text-lg font-extrabold tracking-tight text-its-biru-tua">SIKAP</span>
-          </div>
-
-          {/* Tanda institusi halus pada layar laptop */}
-          <div className="hidden items-center gap-2.5 md:flex">
-            <ItsKeyGraphicMotif varian="outline" className="size-5 text-its-biru" />
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-redup">
-              Institut Teknologi Sepuluh Nopember
-            </span>
-            <span className="size-1 rounded-full bg-its-kuning" aria-hidden="true" />
-            <span className="text-xs font-medium text-redup/85">Kerja Praktik</span>
           </div>
 
           {/* HP: cukup avatar inisial sebagai tanda siapa yang login; detailnya di dalam menu. */}

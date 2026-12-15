@@ -5,7 +5,7 @@ import { ConfirmButton } from '../../components/ConfirmButton'
 import { ErrorAlert } from '../../components/ErrorAlert'
 import { StatusBadge } from '../../components/StatusBadge'
 import { TOMBOL } from '../../components/tombol'
-import { LABEL_STATUS } from '../../components/warnaStatus'
+import { LABEL_AKSI, LABEL_STATUS } from '../../components/warnaStatus'
 import { api } from '../../lib/api'
 import { ApiError } from '../../lib/api-error'
 import { formatTanggal, formatWaktu, hariIniWib } from '../../lib/tanggal'
@@ -15,8 +15,9 @@ import type { AuthUser, LogAktivitas, PendaftaranDetail, PilihanMitra, UserRingk
 import { LogbookPanel } from '../logbook/LogbookPanel'
 import { alasanTerimaNonaktif, getAksi, type AksiKey } from './aksi'
 
-const LABEL = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
-const KARTU = 'rounded-panel border border-garis bg-permukaan p-5 shadow-[0_1px_4px_rgba(18,123,190,0.06)] md:p-6'
+const LABEL = 'text-sm font-semibold text-redup'
+// Judul bagian: garis tebal di bawah judul memisahkan bagian, tanpa kotak kartu.
+const JUDUL_BAGIAN = 'border-b-2 border-its-biru-tua pb-2 text-xl font-bold text-its-biru-tua'
 
 /** Fungsi yang menjalankan satu aksi ke backend lalu memuat ulang halaman. Dibagikan ke semua tombol aksi. */
 type Jalankan = (pesanSukses: string, panggil: () => Promise<unknown>) => Promise<void>
@@ -50,9 +51,7 @@ export function PendaftaranDetailPage() {
   if (error) return <ErrorAlert error={error} onRetry={reload} />
   if (!data || !user) {
     return (
-      <div className="rounded-panel border border-garis bg-permukaan p-8 text-center text-redup motion-safe:animate-pulse">
-        Memuat pendaftaran…
-      </div>
+      <p className="py-8 text-center text-redup motion-safe:animate-pulse">Memuat pendaftaran…</p>
     )
   }
 
@@ -60,17 +59,17 @@ export function PendaftaranDetailPage() {
   const tampilLogbook = data.status === 'BERJALAN' || data.status === 'SELESAI'
 
   return (
-    <div className={`grid gap-6 transition-opacity ${isLoading ? 'opacity-70' : ''}`} aria-busy={isLoading}>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-garis pb-5">
+    <div className={`grid gap-9 transition-opacity ${isLoading ? 'opacity-70' : ''}`} aria-busy={isLoading}>
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Link to={PATHS.pendaftaranList} className="inline-flex items-center gap-1 text-sm font-semibold text-its-biru hover:text-its-biru-tua hover:underline">
-            ← Daftar pendaftaran
+            Kembali ke daftar pendaftaran
           </Link>
           <h1 className="mt-2.5 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
             {data.mahasiswa.nama}
           </h1>
           <p className="mt-1 font-mono text-sm text-redup tabular-nums">
-            NRP {data.mahasiswa.nrpNip} · Pendaftaran #{data.id}
+            NRP {data.mahasiswa.nrpNip}, pendaftaran #{data.id}
           </p>
         </div>
         <StatusBadge status={data.status} besar />
@@ -100,7 +99,7 @@ export function PendaftaranDetailPage() {
 
 function Ringkasan({ data }: { data: PendaftaranDetail }) {
   return (
-    <section aria-label="Ringkasan" className={`${KARTU} grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}>
+    <section aria-label="Ringkasan" className="grid gap-4 border-y border-garis py-5 sm:grid-cols-2 lg:grid-cols-4">
       <Info label="Tanggal daftar">{formatTanggal(data.createdAt)}</Info>
       <Info label="Diterima di">{data.mitraDiterima?.nama ?? <Kosong />}</Info>
       <Info label="Dosen pembimbing">{data.dosen ? <NamaUser u={data.dosen} /> : <Kosong />}</Info>
@@ -135,7 +134,7 @@ function PanelAksi({ data, aksi, jalankan }: { data: PendaftaranDetail; aksi: Ak
   if (!aksi.some((k) => k !== 'terima' && k !== 'tolakMitra')) return null
 
   return (
-    <section aria-labelledby="judul-aksi" className={`${KARTU} grid gap-5 border-l-4 border-l-its-biru`}>
+    <section aria-labelledby="judul-aksi" className="grid gap-5 border-l-4 border-its-biru pl-5">
       <div>
         <h2 id="judul-aksi" className="text-xl font-bold text-its-biru-tua">Langkah berikutnya</h2>
         <p className="mt-1 text-sm text-redup">{petunjukAksi(data)}</p>
@@ -266,7 +265,7 @@ function FormMulai({ data, jalankan }: { data: PendaftaranDetail; jalankan: Jala
             aria-invalid={Boolean(errors.dosenId)}
             className={kontrol(errors.dosenId)}
           >
-            <option value="">{dosen.isLoading ? 'Memuat dosen…' : '— Pilih dosen —'}</option>
+            <option value="">{dosen.isLoading ? 'Memuat dosen…' : 'Pilih salah satu dosen'}</option>
             {(dosen.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.nama}</option>)}
           </select>
           {errors.dosenId && <span className="text-sm font-semibold text-bahaya">{errors.dosenId}</span>}
@@ -304,18 +303,18 @@ function TabelPilihan({ data, aksi, jalankan }: { data: PendaftaranDetail; aksi:
   const bisaPutuskan = aksi.includes('terima')
 
   return (
-    <section aria-labelledby="judul-pilihan" className={`${KARTU} grid gap-4`}>
+    <section aria-labelledby="judul-pilihan" className="grid gap-4">
       <div>
-        <h2 id="judul-pilihan" className="text-xl font-bold text-its-biru-tua">Pilihan mitra</h2>
+        <h2 id="judul-pilihan" className={JUDUL_BAGIAN}>Pilihan mitra</h2>
         {bisaPutuskan && (
-          <p className="mt-1 text-sm text-redup">
+          <p className="mt-2 text-sm text-redup">
             Terima di satu mitra. Pilihan lain otomatis gugur. Tolak pilihan yang tidak cocok bila perlu.
           </p>
         )}
       </div>
 
       {data.pilihan.length === 0 ? (
-        <p className="rounded-kontrol bg-latar/70 px-4 py-5 text-center text-sm text-redup">Belum ada pilihan mitra.</p>
+        <p className="text-sm text-redup">Belum ada pilihan mitra.</p>
       ) : (
         <ol className="grid divide-y divide-garis">
           {data.pilihan.map((p) => (
@@ -345,17 +344,15 @@ function BarisPilihanMitra({ pilihan: p, pendaftaran, bisaPutuskan, jalankan }: 
 
   return (
     <li className="grid gap-3 py-4 first:pt-0 last:pb-0 md:grid-cols-[auto_1fr_auto] md:items-center">
-      <span className="grid size-9 place-items-center rounded-full bg-its-biru-pucat font-bold text-its-biru-tua tabular-nums" aria-label={`Prioritas ${p.prioritas}`}>
-        {p.prioritas}
-      </span>
+      <span className="w-20 text-sm font-semibold text-redup tabular-nums">Pilihan {p.prioritas}</span>
       <div className="grid gap-0.5">
         <span className="flex flex-wrap items-center gap-2">
           <span className="font-bold text-tinta">{p.mitra.nama}</span>
           <StatusBadge status={p.status} />
         </span>
         <span className="text-sm text-redup">
-          {p.mitra.bidang} · {p.mitra.kota}
-          {p.posisi && <> · posisi <span className="font-semibold text-tinta">{p.posisi}</span></>}
+          {p.mitra.bidang}, {p.mitra.kota}
+          {p.posisi && <>, posisi <span className="font-semibold text-tinta">{p.posisi}</span></>}
         </span>
         <span className={`font-mono text-xs tabular-nums ${p.mitra.sisaKuota > 0 ? 'text-redup' : 'font-bold text-bahaya'}`}>
           {p.mitra.sisaKuota > 0 ? `Sisa kuota ${p.mitra.sisaKuota}` : 'Kuota penuh'}
@@ -389,41 +386,27 @@ function BarisPilihanMitra({ pilihan: p, pendaftaran, bisaPutuskan, jalankan }: 
 
 // ───────────────────────── Timeline ─────────────────────────
 
-// Kunci = kolom `aksi` di tabel LogAktivitas (ditulis backend B, aksi.service.js). Kunci tak dikenal tampil apa adanya.
-const LABEL_AKSI: Record<string, string> = {
-  DIBUAT: 'Mendaftar',
-  UBAH: 'Mengubah pilihan mitra',
-  BATALKAN: 'Membatalkan pendaftaran',
-  VERIFIKASI: 'Memverifikasi berkas',
-  TOLAK_BERKAS: 'Menolak berkas',
-  TERIMA: 'Menerima di mitra',
-  TOLAK_MITRA: 'Menolak pilihan mitra',
-  TOLAK_SEMUA: 'Menolak pilihan terakhir (semua pilihan ditolak)',
-  MULAI: 'Memulai KP',
-  BATALKAN_PENEMPATAN: 'Membatalkan penempatan',
-  SELESAI: 'Memberi nilai akhir',
-}
+// Label aksi (LABEL_AKSI) ada di components/warnaStatus.ts, dipakai juga oleh dashboard.
 
 /** Riwayat semua perubahan (tabel LogAktivitas), terbaru di atas. */
 function Timeline({ log }: { log: LogAktivitas[] }) {
   return (
-    <section aria-labelledby="judul-timeline" className={`${KARTU} grid gap-4`}>
-      <h2 id="judul-timeline" className="text-xl font-bold text-its-biru-tua">Riwayat aktivitas</h2>
+    <section aria-labelledby="judul-timeline" className="grid gap-4">
+      <h2 id="judul-timeline" className={JUDUL_BAGIAN}>Riwayat aktivitas</h2>
       {log.length === 0 ? (
         <p className="text-sm text-redup">Belum ada aktivitas.</p>
       ) : (
-        <ol className="grid gap-0 border-l-2 border-its-biru-pucat pl-5">
+        <ol className="grid divide-y divide-garis">
           {log.map((l) => (
-            <li key={l.id} className="relative grid gap-0.5 pb-5 last:pb-0">
-              <span className="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-permukaan bg-its-biru" aria-hidden="true" />
+            <li key={l.id} className="grid gap-0.5 py-3">
               <span className="font-semibold text-tinta">
                 {LABEL_AKSI[l.aksi] ?? l.aksi}
                 {l.statusKe && l.statusDari !== l.statusKe && (
-                  <span className="font-normal text-redup"> · {l.statusDari ? `${LABEL_STATUS[l.statusDari]} → ` : ''}{LABEL_STATUS[l.statusKe]}</span>
+                  <span className="font-normal text-redup">, status {l.statusDari ? `${LABEL_STATUS[l.statusDari]} menjadi ` : ''}{LABEL_STATUS[l.statusKe]}</span>
                 )}
               </span>
               <span className="text-sm text-redup">
-                {l.user.nama} ({peran(l.user.role)}) · <time dateTime={l.createdAt}>{formatWaktu(l.createdAt)}</time>
+                {l.user.nama} ({peran(l.user.role)}), <time dateTime={l.createdAt}>{formatWaktu(l.createdAt)}</time>
               </span>
               {l.keterangan && <span className="text-sm text-tinta">“{l.keterangan}”</span>}
             </li>

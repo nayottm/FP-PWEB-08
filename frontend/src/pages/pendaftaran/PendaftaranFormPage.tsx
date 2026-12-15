@@ -10,7 +10,7 @@ import { detailPath, PATHS } from '../../paths'
 import type { MitraOption, PendaftaranDetail } from '../../types/api'
 import { barisBaru, barisDariDetail, cekBaris, keBody, MAKS_PILIHAN, naikkan, type BarisPilihan } from './formPilihan'
 
-const LABEL = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
+const LABEL = 'text-sm font-semibold text-tinta'
 
 // /pendaftaran/baru (daftar KP) dan /pendaftaran/:id/ubah (ubah pilihan saat masih DIAJUKAN). Hanya mahasiswa.
 // Mode ubah memuat pendaftaran dulu, lalu mengisi formulir dengan pilihan yang tersimpan.
@@ -42,7 +42,7 @@ export function PendaftaranFormPage({ mode }: { mode: 'baru' | 'ubah' }) {
       return (
         <div className="grid gap-4">
           <ErrorAlert error={new ApiError(409, 'Pilihan mitra hanya bisa diubah pemiliknya selama status masih Diajukan.')} saran={null} />
-          <Link to={detailPath(lama.data.id)} className={`${TOMBOL.garis} justify-self-start`}>← Kembali ke detail</Link>
+          <Link to={detailPath(lama.data.id)} className={`${TOMBOL.garis} justify-self-start`}>Kembali ke detail</Link>
         </div>
       )
     }
@@ -53,9 +53,9 @@ export function PendaftaranFormPage({ mode }: { mode: 'baru' | 'ubah' }) {
 
 function Kepala({ mode, kembaliKe }: { mode: 'baru' | 'ubah'; kembaliKe: string }) {
   return (
-    <header className="border-b border-garis pb-5">
+    <header>
       <Link to={kembaliKe} className="inline-flex items-center gap-1 text-sm font-semibold text-its-biru hover:text-its-biru-tua hover:underline">
-        ← {mode === 'ubah' ? 'Detail pendaftaran' : 'Daftar pendaftaran'}
+        {mode === 'ubah' ? 'Kembali ke detail pendaftaran' : 'Kembali ke daftar pendaftaran'}
       </Link>
       <h1 className="mt-2.5 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
         {mode === 'ubah' ? 'Ubah Pilihan Mitra' : 'Daftar KP'}
@@ -70,9 +70,7 @@ function Kepala({ mode, kembaliKe }: { mode: 'baru' | 'ubah'; kembaliKe: string 
 
 function Memuat() {
   return (
-    <div className="rounded-panel border border-garis bg-permukaan p-8 text-center text-redup motion-safe:animate-pulse">
-      Memuat formulir…
-    </div>
+    <p className="py-8 text-center text-redup motion-safe:animate-pulse">Memuat formulir…</p>
   )
 }
 
@@ -181,13 +179,12 @@ function BarisForm({ nomor, baris, mitra, terpakai, errorMitra, errorPosisi, onU
   return (
     <li className="grid gap-3 rounded-kontrol border border-garis bg-latar/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 text-sm font-bold text-its-biru-tua">
-          <span className="grid size-7 place-items-center rounded-full bg-its-biru text-xs text-white tabular-nums">{nomor}</span>
+        <span className="inline-flex items-center gap-2 text-sm font-bold text-its-biru-tua tabular-nums">
           Pilihan {nomor}{nomor === 1 && <span className="font-semibold text-redup">(utama)</span>}
         </span>
         <span className="flex gap-2">
           {onNaik && (
-            <button type="button" onClick={onNaik} className={TOMBOL.garis} aria-label={`Naikkan pilihan ${nomor}`}>↑ Naikkan</button>
+            <button type="button" onClick={onNaik} className={TOMBOL.garis} aria-label={`Naikkan pilihan ${nomor}`}>Naikkan</button>
           )}
           {onHapus && (
             <button type="button" onClick={onHapus} className={TOMBOL.bahaya} aria-label={`Hapus pilihan ${nomor}`}>Hapus</button>
@@ -205,10 +202,10 @@ function BarisForm({ nomor, baris, mitra, terpakai, errorMitra, errorPosisi, onU
             aria-invalid={Boolean(errorMitra)}
             className={kontrol(errorMitra)}
           >
-            <option value="">— Pilih mitra —</option>
+            <option value="">Pilih salah satu mitra</option>
             {mitra.map((m) => (
               <option key={m.id} value={m.id} disabled={terpakai.has(m.id)}>
-                {m.nama} · {m.kota} · {m.sisaKuota > 0 ? `sisa ${m.sisaKuota}` : 'kuota penuh'}
+                {m.nama}, {m.kota}, {m.sisaKuota > 0 ? `sisa ${m.sisaKuota}` : 'kuota penuh'}
               </option>
             ))}
           </select>
