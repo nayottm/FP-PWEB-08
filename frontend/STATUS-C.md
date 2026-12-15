@@ -1,51 +1,60 @@
 # Status Frontend — Bagian C (Anargya)
 
-> Diperbarui 2026-12-09 · branch `fe/pendaftaran-c` · pembagian peran mengikuti [PEMBAGIAN-TUGAS.md](../PEMBAGIAN-TUGAS.md).
+> Diperbarui 2026-12-15 · branch `fe/halaman-pendaftaran-c` · pembagian peran mengikuti [PEMBAGIAN-TUGAS.md](../PEMBAGIAN-TUGAS.md).
 > Cara menjalankan: `cd frontend`, salin `.env.example` jadi `.env`, `npm install`, `npm run dev`.
-> Selama backend belum siap, `VITE_USE_MOCK=true` memakai data contoh di `src/mock/`.
+> `VITE_USE_MOCK=true` memakai data contoh di `src/mock/`; `false` memakai backend asli di `VITE_API_URL`.
+> Penjelasan tiap file, alur data, dan persiapan tanya-jawab ada di [PENJELASAN-C.md](PENJELASAN-C.md).
 
-## Sudah jadi (131 tes lulus, lint dan build bersih)
+## Sudah jadi (178 tes lulus, typecheck, lint, dan build bersih)
 
 | Bagian | File utama | Keterangan |
 |---|---|---|
-| Fondasi | `src/main.tsx`, `src/routes.tsx`, `src/paths.ts`, `src/index.css` | Vite + React + TypeScript + React Router + Tailwind. Semua halaman terdaftar di satu file `routes.tsx` |
+| Fondasi | `src/main.tsx`, `src/routes.tsx`, `src/paths.ts`, `src/index.css` | Vite + React + TypeScript + React Router + Tailwind |
 | Helper `api()` | `src/lib/api.ts`, `src/lib/api-error.ts` | Satu pintu ke backend: kirim JWT, error API diubah jadi `ApiError { status, message, errors }` |
-| Sesi login | `src/lib/auth-storage.ts`, `src/auth/AuthContext.tsx`, `src/auth/RequireRole.tsx` | Sesi disimpan di localStorage key `sikap.auth`. `RequireRole` menjaga route per peran |
-| Mock API | `src/mock/` | Data contoh berbentuk sama dengan kontrak API. Pemilih akun contoh tampil di `/login` selama mock aktif |
+| Sesi login | `src/lib/auth-storage.ts`, `src/auth/AuthContext.tsx`, `src/auth/RequireRole.tsx` | Sesi di localStorage key `sikap.auth`. `RequireRole` menjaga route per peran |
+| Mock API | `src/mock/` | Data contoh berbentuk sama dengan kontrak API |
 | Ambil data | `src/lib/useFetch.ts`, `src/pages/pendaftaran/listQuery.ts` | `useFetch` membatalkan request lama. `listQuery` membaca/menulis cari, filter, sort, halaman di URL |
-| Tema + app shell | `src/components/AppLayout.tsx`, `src/components/shell/` | Tema "Tinta Stempel", sidebar dengan menu per peran, nama pengguna, tombol logout |
 | Komponen reusable | `src/components/` | `StatusBadge`, `DataTable`, `Pagination`, `ConfirmButton`, `ErrorAlert` |
-| Aturan tombol aksi | `src/pages/pendaftaran/aksi.ts` | `getAksi(status, peran)` menentukan tombol yang muncul. Kuota 0 → tombol Terima nonaktif + alasan |
+| Aturan tombol aksi | `src/pages/pendaftaran/aksi.ts` | `getAksi(pendaftaran, user)` menentukan tombol yang muncul |
+| **Daftar pendaftaran** | `PendaftaranListPage.tsx` | Cari nama/NRP, filter status & mitra, sort 4 kolom, pagination; semua di URL |
+| **Formulir daftar/ubah** | `PendaftaranFormPage.tsx`, `formPilihan.ts` | 1–3 mitra dari `/mitra/options`, urutan = prioritas, cek di browser + pesan error per field dari API |
+| **Detail** | `PendaftaranDetailPage.tsx` | Ringkasan, pilihan mitra (Terima/Tolak per baris), tombol aksi per peran & status, form Mulai KP, riwayat aktivitas, `LogbookPanel` milik D |
+| Format tanggal | `src/lib/tanggal.ts` | Tanggal Indonesia zona WIB, tanggal hari ini untuk form Mulai |
 
-## Belum dikerjakan (masih tugas C)
+## Checklist tugas C
 
-Halamannya sudah terdaftar di router, tapi isinya baru judul (placeholder).
+- [x] **`/pendaftaran`**: tabel + cari + filter status/mitra + sort kolom + pagination, state di URL. Tombol "Daftar KP baru" hanya untuk mahasiswa.
+- [x] **`/pendaftaran/:id`**: info, pilihan mitra, tombol aksi dari `getAksi`, form "Mulai" (dosen + tanggal), timeline log, `LogbookPanel` (D) saat Berjalan/Selesai.
+- [x] **`/pendaftaran/baru` dan `/pendaftaran/:id/ubah`**: maks. 3 pilihan, dropdown dari `/mitra/options`, pesan error dari API.
+- [x] **Sambung ke backend asli** (`VITE_USE_MOCK=false`): diuji 2026-12-15, lihat tabel di bawah.
+- [x] **Bukti skenario 1 lewat antarmuka**: screenshot di [`docs/bukti-c/`](docs/bukti-c/).
+- [x] Bagian C di README.
 
-- [ ] **`/pendaftaran`** (`PendaftaranListPage.tsx`): tabel + kotak cari + filter status/mitra + sort kolom + pagination, state disimpan di URL. Tombol "Daftar KP" hanya untuk mahasiswa.
-- [ ] **`/pendaftaran/:id`** (`PendaftaranDetailPage.tsx`): info, tabel pilihan mitra, tombol aksi dari `getAksi`, form "Mulai" (pilih dosen + tanggal), timeline log aktivitas, slot logbook untuk D.
-- [ ] **`/pendaftaran/baru` dan `/pendaftaran/:id/ubah`** (`PendaftaranFormPage.tsx`): maks. 3 pilihan mitra, dropdown dari `/mitra/options`, pesan error dari API.
-- [ ] **Sambung ke backend asli**: ubah `VITE_USE_MOCK=false` begitu endpoint B siap.
-- [ ] **Bukti skenario 1 lewat antarmuka**: Budi daftar Mitra A & B → diverifikasi → diterima di A. Screenshot tiap langkah.
-- [ ] Bagian C di README (D yang menyatukan).
+## Bukti skenario 1 (mock) — Budi daftar Mitra A & B → diverifikasi → diterima di A
 
-Setiap halaman wajib punya status memuat, kondisi kosong, dan pesan error/validasi.
+| Langkah | Screenshot |
+|---|---|
+| 1. Budi memilih PT Nusantara Digital (utama) + CV Kode Kreatif | [1-budi-isi-formulir.png](docs/bukti-c/1-budi-isi-formulir.png) |
+| 2. Tersimpan, status Diajukan, tombol Ubah/Batalkan | [2-budi-detail-diajukan.png](docs/bukti-c/2-budi-detail-diajukan.png) |
+| 3. Koordinator melihat Budi di daftar | [3-koordinator-daftar.png](docs/bukti-c/3-koordinator-daftar.png) |
+| 4. Verifikasi → Terima di PT Nusantara Digital, sisa kuota 3 → 2 | [4-koordinator-terima-di-a.png](docs/bukti-c/4-koordinator-terima-di-a.png) |
+| 5. CV Kode Kreatif otomatis Gugur, riwayat tercatat | [5-pilihan-gugur-dan-riwayat.png](docs/bukti-c/5-pilihan-gugur-dan-riwayat.png) |
 
-## Lanjutan ke anggota lain
+## Uji dengan backend asli (Express + PostgreSQL hasil seed)
 
-| Ke | Yang perlu dilakukan | Titik sambung di kode |
-|---|---|---|
-| **D (Khalifa)** | Halaman `/login` asli (ganti placeholder), dashboard, CRUD mitra, logbook | `src/routes.tsx` bagian "Bagian D". Sesi pakai `useAuth()` dan key `sikap.auth`. Menu logbook ditambah di `src/components/shell/menu.ts` (baris bertanda `// D:`). **Layout dan `RequireRole` sudah ada, jangan dibuat ulang** |
-| **B (Nayottama)** | Endpoint login dan pendaftaran yang dipakai halaman C | Bentuk data yang diharapkan ada di `src/types/api.ts` |
-| **A (Abhista)** | `GET /mitra/options` untuk dropdown formulir, enum dan nama kolom di schema | `src/types/api.ts`, `src/mock/data/` |
-| **A (review)** | Review pull request ini (review silang A ↔ C) | — |
+| Uji | Hasil |
+|---|---|
+| Login budi → daftar pendaftaran miliknya | 3 baris (Diverifikasi, Dibatalkan, Ditolak) |
+| Budi mendaftar lagi padahal masih punya pendaftaran aktif | Ditolak 409: "Kamu masih punya pendaftaran yang belum selesai (#18, DIVERIFIKASI)" |
+| Koordinator: Terima #18 di PT Nusantara Digital → Mulai KP (Agus Prasetyo) | Status Berjalan, panel logbook tampil — [6-backend-asli-mulai-kp.png](docs/bukti-c/6-backend-asli-mulai-kp.png) |
+| Filter `status=DIAJUKAN`, sort nama naik/turun | 2 baris, urutan berbalik saat judul kolom diklik |
+| Fajar: Ubah pilihan, naikkan pilihan 2 → simpan | Urutan prioritas tertukar, riwayat "Mengubah pilihan mitra" |
+| Koordinator: Tolak berkas Gita dengan alasan | Status Ditolak, alasan tampil di riwayat, tombol aksi hilang |
 
-## Perlu disepakati kelompok sebelum halaman C diselesaikan
+## Catatan untuk anggota lain
 
-1. **B:** respons login berbentuk `{ token, user }`?
-2. **B:** bentuk baris `GET /pendaftaran`, kolom yang bisa di-sort, jumlah per halaman, dan arti filter `mitraId`.
-3. **B:** `DELETE` = batal lunak? Body untuk `tolak-mitra` dan `mulai`? Aksi mengembalikan data detail terbaru?
-4. **A/B:** nilai enum `Role` dan `StatusLogbook`, tipe ID (angka atau teks).
-5. **A/B:** perlu endpoint baru `GET /dosen/options` supaya koordinator bisa memilih dosen di aksi "Mulai".
-6. **A:** arti kolom `posisi` di tabel `PilihanMitra`.
-7. **Kelompok:** boleh melamar ke mitra yang kuotanya 0?
-8. **Info:** ada route tambahan `/pendaftaran/:id/ubah` (hanya frontend).
+| Ke | Catatan |
+|---|---|
+| **B** | Nama aksi di `LogAktivitas` dipetakan ke teks di `PendaftaranDetailPage.tsx` (`LABEL_AKSI`). Kalau menambah aksi baru, tambahkan juga di sana; kalau lupa, kodenya tampil apa adanya |
+| **D** | `LogbookPanel` dipasang di detail saat status Berjalan/Selesai, dengan `onBerubah={reload}` |
+| **Semua** | `ErrorAlert` punya prop baru opsional `saran` untuk mengganti teks petunjuk bawaan. Pemakaian lama tidak berubah |

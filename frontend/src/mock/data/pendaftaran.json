@@ -399,7 +399,7 @@
       },
       {
         "id": 17,
-        "aksi": "TOLAK",
+        "aksi": "TOLAK_BERKAS",
         "statusDari": "DIAJUKAN",
         "statusKe": "DITOLAK",
         "keterangan": "Berkas transkrip belum lengkap",
@@ -446,7 +446,7 @@
       },
       {
         "id": 19,
-        "aksi": "BATAL",
+        "aksi": "BATALKAN",
         "statusDari": "DIAJUKAN",
         "statusKe": "DIBATALKAN",
         "keterangan": null,

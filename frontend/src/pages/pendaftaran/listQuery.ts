@@ -42,6 +42,33 @@ export function toSearchParams(query: PendaftaranListQuery): URLSearchParams {
   return sp
 }
 
+/**
+ * Ganti filter (cari/status/mitra). Halaman kembali ke 1, karena halaman 5 dari hasil lama
+ * belum tentu ada di hasil baru. Nilai undefined/'' menghapus filter itu.
+ */
+export function gantiFilter(
+  query: PendaftaranListQuery,
+  perubahan: Pick<PendaftaranListQuery, 'q' | 'status' | 'mitraId'>,
+): PendaftaranListQuery {
+  return { ...query, ...perubahan, page: 1 }
+}
+
+/**
+ * Klik header kolom. Kolom yang sama → balik arah (asc ⇄ desc).
+ * Kolom lain → mulai dari asc (A→Z), kecuali tanggal mulai dari desc (terbaru dulu). Halaman kembali ke 1.
+ */
+export function gantiSort(query: PendaftaranListQuery, by: SortField): PendaftaranListQuery {
+  if (query.sort === by) {
+    return { ...query, order: query.order === 'asc' ? 'desc' : 'asc', page: 1 }
+  }
+  return { ...query, sort: by, order: by === 'createdAt' ? 'desc' : 'asc', page: 1 }
+}
+
+/** Ada filter aktif? Dipakai untuk teks kondisi kosong dan tombol "Hapus filter". */
+export function adaFilter(query: PendaftaranListQuery): boolean {
+  return Boolean(query.q || query.status || query.mitraId)
+}
+
 /** "3" → 3; selain bilangan bulat ≥ 1 → undefined. */
 function angkaPositif(teks: string | null): number | undefined {
   const n = Number(teks)

@@ -13,9 +13,14 @@ function petunjuk(status: number): string | null {
 }
 
 // Kotak pesan error dari API dengan aksen Fire Bricks ITS (#B31E23). null = tidak tampil.
-export function ErrorAlert({ error, onRetry }: { error: ApiError | null; onRetry?: () => void }) {
+// `saran` mengganti petunjuk bawaan bila halaman punya langkah yang lebih tepat (null = tanpa petunjuk).
+export function ErrorAlert({ error, onRetry, saran: saranKhusus }: {
+  error: ApiError | null
+  onRetry?: () => void
+  saran?: string | null
+}) {
   if (!error) return null
-  const saran = petunjuk(error.status)
+  const saran = saranKhusus !== undefined ? saranKhusus : petunjuk(error.status)
 
   return (
     <div

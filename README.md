@@ -147,5 +147,42 @@ daftar masalah yang pernah muncul, dan catatan untuk anggota B ada di [`backend/
 ## Bagian C — Frontend Alur Pendaftaran
 *(diisi Anargya Shafa Setyadi Putra)*
 
+### Yang dibuat
+
+| Halaman | Isi |
+|---|---|
+| `/pendaftaran` | Tabel pendaftaran: cari nama/NRP (Enter), filter status dan mitra, sort kolom, pagination. Semua state tersimpan di query URL, jadi bisa di-refresh dan dibagikan. Mahasiswa hanya melihat pendaftarannya sendiri (diatur backend). |
+| `/pendaftaran/baru`, `/pendaftaran/:id/ubah` | Formulir mahasiswa: 1–3 pilihan mitra dari `/mitra/options`, posisi opsional, tombol naikkan urutan (prioritas = urutan baris). Validasi di browser memakai pesan dan kunci field yang sama dengan backend; error 400/409 dari API tampil di samping field atau sebagai banner. |
+| `/pendaftaran/:id` | Ringkasan, pilihan mitra (sisa kuota, status per pilihan), tombol aksi sesuai peran + status (ubah, batalkan, verifikasi, tolak berkas dengan alasan, terima/tolak per mitra, batalkan penempatan, mulai KP), riwayat aktivitas dari `LogAktivitas`, dan panel logbook (komponen D) saat KP berjalan/selesai. |
+
+Ketiga halaman punya kondisi **memuat**, **kosong**, dan **error**. Komponen yang dipakai ulang: `DataTable`, `Pagination`, `StatusBadge`, `ConfirmButton`, `ErrorAlert`. Tombol yang disembunyikan hanya kenyamanan; backend tetap menolak dengan 403/409.
+
+### Bukti skenario 1 (data tiruan)
+
+| Langkah | Screenshot |
+|---|---|
+| Budi mengisi formulir dengan 2 pilihan | [1-budi-isi-formulir](frontend/docs/bukti-c/1-budi-isi-formulir.png) |
+| Detail pendaftaran Budi, status Diajukan | [2-budi-detail-diajukan](frontend/docs/bukti-c/2-budi-detail-diajukan.png) |
+| Koordinator melihat daftar pendaftaran | [3-koordinator-daftar](frontend/docs/bukti-c/3-koordinator-daftar.png) |
+| Koordinator memverifikasi lalu menerima di PT Nusantara Digital (sisa kuota 3 → 2) | [4-koordinator-terima-di-a](frontend/docs/bukti-c/4-koordinator-terima-di-a.png) |
+| Pilihan lain menjadi Gugur, riwayat aktivitas tercatat | [5-pilihan-gugur-dan-riwayat](frontend/docs/bukti-c/5-pilihan-gugur-dan-riwayat.png) |
+| Backend asli: terima lalu Mulai KP dengan dosen pembimbing, panel logbook muncul | [6-backend-asli-mulai-kp](frontend/docs/bukti-c/6-backend-asli-mulai-kp.png) |
+
+### Uji dengan backend asli (`VITE_USE_MOCK=false`)
+
+| Uji | Hasil |
+|---|---|
+| Budi mendaftar lagi saat masih punya pendaftaran berjalan | 409, pesan tampil di formulir |
+| Koordinator: filter Diajukan, sort nama naik/turun | Sesuai, URL ikut berubah |
+| Fajar mengubah urutan pilihan | Urutan tertukar, riwayat "Mengubah pilihan mitra" |
+| Koordinator menolak berkas Gita dengan alasan | Status Ditolak, alasan tampil di riwayat, tombol aksi hilang |
+| Terima #18 di PT Nusantara Digital, lalu Mulai KP | Status Berjalan, panel logbook tampil |
+
+### Tes otomatis
+
+`cd frontend && npx vitest run` → 178 tes lulus, termasuk `halamanPendaftaran.test.tsx` (9 tes alur tiga halaman lewat router asli). `npx tsc -b`, `npm run lint`, dan `npm run build` bersih.
+
+Penjelasan file, alur data tombol "Terima", dan tanya-jawab ada di [`frontend/PENJELASAN-C.md`](frontend/PENJELASAN-C.md); status rinci di [`frontend/STATUS-C.md`](frontend/STATUS-C.md).
+
 ## Bagian D — Frontend Dashboard, Logbook, Mitra, Login
 *(diisi Khalifa Suryadinata)*

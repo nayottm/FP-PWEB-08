@@ -91,7 +91,7 @@ export function ubahPendaftaran(id: number, body: PendaftaranInput, user: AuthUs
 export function batalkanPendaftaran(id: number, user: AuthUser): PendaftaranDetail {
   const p = ambilMilikSendiri(id, user)
   p.pilihan.forEach((x) => { x.status = 'GUGUR' })
-  catatLog(p, 'BATAL', 'DIBATALKAN', user)
+  catatLog(p, 'BATALKAN', 'DIBATALKAN', user)
   return toDetail(p)
 }
 

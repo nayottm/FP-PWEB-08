@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseListQuery, toSearchParams } from './listQuery'
+import { adaFilter, gantiFilter, gantiSort, parseListQuery, toSearchParams } from './listQuery'
 
 const parse = (s: string) => parseListQuery(new URLSearchParams(s))
 
@@ -40,5 +40,38 @@ describe('toSearchParams', () => {
   it('bolak-balik parse → to → parse hasilnya sama', () => {
     const awal = parse('q=citra&status=DIAJUKAN&mitraId=4&sort=nrp&order=asc&page=2')
     expect(parseListQuery(toSearchParams(awal))).toEqual(awal)
+  })
+})
+
+describe('gantiFilter', () => {
+  it('mengganti filter dan kembali ke halaman 1', () => {
+    const awal = parse('q=budi&page=4')
+    expect(gantiFilter(awal, { status: 'DITERIMA' })).toMatchObject({ q: 'budi', status: 'DITERIMA', page: 1 })
+  })
+
+  it('undefined menghapus filter dari URL', () => {
+    const hasil = gantiFilter(parse('status=DITERIMA'), { status: undefined })
+    expect(toSearchParams(hasil).has('status')).toBe(false)
+  })
+})
+
+describe('gantiSort', () => {
+  it('kolom sama → arah dibalik, halaman 1', () => {
+    expect(gantiSort(parse('sort=nama&order=asc&page=3'), 'nama')).toMatchObject({ sort: 'nama', order: 'desc', page: 1 })
+  })
+
+  it('kolom baru → asc (A→Z)', () => {
+    expect(gantiSort(parse(''), 'nrp')).toMatchObject({ sort: 'nrp', order: 'asc' })
+  })
+
+  it('kembali ke tanggal → desc (terbaru dulu)', () => {
+    expect(gantiSort(parse('sort=nama'), 'createdAt')).toMatchObject({ sort: 'createdAt', order: 'desc' })
+  })
+})
+
+describe('adaFilter', () => {
+  it('sort dan page bukan filter', () => {
+    expect(adaFilter(parse('sort=nama&page=2'))).toBe(false)
+    expect(adaFilter(parse('mitraId=1'))).toBe(true)
   })
 })

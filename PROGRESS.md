@@ -93,9 +93,9 @@
 
 **Halaman**
 - [ ] `/login` [D]
-- [ ] `/pendaftaran` — tabel dengan kotak cari, filter status/mitra, sort kolom, pagination (state disinkronkan ke query URL) [C]
-- [ ] `/pendaftaran/:id` — detail, tombol aksi sesuai status & peran, timeline log, logbook [C]
-- [ ] `/pendaftaran/baru` — formulir mahasiswa, dropdown mitra dari `/mitra/options` [C]
+- [x] `/pendaftaran` — tabel dengan kotak cari, filter status/mitra, sort kolom, pagination (state disinkronkan ke query URL) [C]
+- [x] `/pendaftaran/:id` — detail, tombol aksi sesuai status & peran, timeline log, logbook [C]
+- [x] `/pendaftaran/baru` — formulir mahasiswa, dropdown mitra dari `/mitra/options` [C] *(juga `/pendaftaran/:id/ubah`)*
 - [ ] `/mitra`, `/mitra/:id/edit` — CRUD mitra [D]
 - [ ] Form logbook (mahasiswa) dan setujui/revisi + beri nilai (dosen) [D]
 
