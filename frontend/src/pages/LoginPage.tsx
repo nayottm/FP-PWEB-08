@@ -45,7 +45,15 @@ export function LoginPage() {
   return (
     <div className="grid min-h-dvh bg-permukaan md:grid-cols-[1.22fr_1fr]">
       {/* Panel kiri: logo resmi ITS versi putih, nama aplikasi, satu kalimat fungsi */}
-      <section className="flex flex-col justify-between gap-10 bg-its-biru p-6 text-white md:p-12">
+      <section className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-gradient-to-b from-its-biru via-its-biru to-[#0F6CA8] p-6 text-white md:p-12">
+        {/* Motif batik ITS putih memenuhi panel biru (gradasi sama dengan sidebar). Paling tebal di sisi kanan yang kosong,
+            memudar ke kiri supaya logo dan tulisan tetap terbaca. */}
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_left,black_25%,rgba(0,0,0,0.35)_70%,rgba(0,0,0,0.15)_100%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={92} className="h-full w-full text-white opacity-[0.2]" />
+        </div>
         <ItsLogo putih className="h-28 w-auto self-start md:h-40" />
 
         <div className="my-auto py-4">
