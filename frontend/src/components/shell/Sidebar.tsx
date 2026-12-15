@@ -25,12 +25,18 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
       id="menu-utama"
       className={`${posisiHp} flex-col gap-6 overflow-x-hidden overflow-y-auto bg-gradient-to-b from-its-biru via-its-biru to-[#0F6CA8] px-4 pt-5 pb-5 text-stempel-teks md:sticky md:top-0 md:flex md:h-dvh md:w-[264px] md:shrink-0`}
     >
-      {/* Motif Key Graphic ITS (batik) yang memudar ke atas di bagian bawah sidebar */}
+      {/* Motif Key Graphic ITS (batik): muncul dari atas dan dari bawah, memudar ke tengah sidebar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 overflow-hidden [mask-image:linear-gradient(to_bottom,black_10%,transparent_100%)]"
+        aria-hidden="true"
+      >
+        <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-white opacity-[0.2]" />
+      </div>
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-60 overflow-hidden [mask-image:linear-gradient(to_top,black_15%,transparent_100%)]"
         aria-hidden="true"
       >
-        <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-white opacity-[0.14]" />
+        <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-white opacity-[0.24]" />
       </div>
 
       {/* Logo resmi ITS versi putih (dari file asli), lalu nama aplikasi */}

@@ -71,13 +71,13 @@ export function AppLayout() {
           className="pointer-events-none absolute top-0 right-0 h-80 w-[min(36rem,80%)] overflow-hidden [mask-image:radial-gradient(ellipse_at_top_right,black_5%,transparent_70%)]"
           aria-hidden="true"
         >
-          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.28]" />
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
         </div>
         <div
           className="pointer-events-none fixed bottom-0 left-0 h-60 w-[min(30rem,70%)] overflow-hidden [mask-image:radial-gradient(ellipse_at_bottom_left,black_5%,transparent_70%)] md:left-[264px]"
           aria-hidden="true"
         >
-          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.28]" />
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
         </div>
 
         <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-garis bg-permukaan/95 px-4 py-3 shadow-[0_1px_3px_rgba(18,123,190,0.06)] backdrop-blur-sm md:px-8 md:py-3.5">

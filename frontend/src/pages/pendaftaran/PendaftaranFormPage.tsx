@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../../auth/AuthContext'
+import { ItsKeyGraphicPattern } from '../../components/brand/ItsBrand'
 import { ErrorAlert } from '../../components/ErrorAlert'
 import { TOMBOL } from '../../components/tombol'
 import { api } from '../../lib/api'
@@ -117,8 +118,16 @@ function FormPilihan({ lama, mitra }: { lama: PendaftaranDetail | null; mitra: M
     <form
       onSubmit={kirim}
       noValidate
-      className="grid gap-5 rounded-panel border border-garis bg-permukaan p-6 shadow-[0_1px_4px_rgba(18,123,190,0.06)] md:p-7"
+      className="relative isolate grid gap-5 overflow-hidden rounded-panel border border-garis bg-permukaan p-6 shadow-[0_1px_4px_rgba(18,123,190,0.06)] md:p-7"
     >
+      {/* Motif batik ITS abu-abu di sudut kanan bawah form. -z-10 + isolate: di atas latar putih form,
+          tapi di belakang semua isian. */}
+      <div
+        className="pointer-events-none absolute right-0 bottom-0 -z-10 h-64 w-[min(28rem,90%)] [mask-image:radial-gradient(ellipse_at_bottom_right,black_5%,transparent_70%)]"
+        aria-hidden="true"
+      >
+        <ItsKeyGraphicPattern varian="outline" ukuran={56} className="h-full w-full text-batas opacity-[0.45]" />
+      </div>
       <ol className="grid gap-4">
         {baris.map((b, i) => (
           <BarisForm
@@ -140,7 +149,7 @@ function FormPilihan({ lama, mitra }: { lama: PendaftaranDetail | null; mitra: M
 
       {baris.length < MAKS_PILIHAN ? (
         <button type="button" onClick={() => setBaris((s) => [...s, barisBaru()])} className={`${TOMBOL.garis} justify-self-start`}>
-          + Tambah pilihan ({baris.length}/{MAKS_PILIHAN})
+          Tambah pilihan ({baris.length}/{MAKS_PILIHAN})
         </button>
       ) : (
         <p className="text-sm text-redup">Sudah {MAKS_PILIHAN} pilihan, batas maksimal.</p>
