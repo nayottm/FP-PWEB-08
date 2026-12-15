@@ -101,7 +101,7 @@ export function AppLayout() {
 
           {/* HP: cukup avatar inisial sebagai tanda siapa yang login; detailnya di dalam menu. */}
           <span
-            className="ml-auto grid size-9 place-items-center rounded-full bg-its-biru text-sm font-bold text-white ring-2 ring-its-biru-muda/40 md:hidden"
+            className="ml-auto grid size-9 place-items-center rounded-full bg-its-biru text-sm font-bold text-white ring-2 ring-its-kuning/80 md:hidden"
             title={user.nama}
             aria-hidden="true"
           >

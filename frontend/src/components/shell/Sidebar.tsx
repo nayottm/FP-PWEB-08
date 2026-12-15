@@ -43,7 +43,9 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
       <div className="relative pr-12 md:pr-0">
         <ItsLogo putih className="h-auto w-full max-w-[180px]" />
         <p className="mt-5 text-xl font-extrabold tracking-tight text-white">SIKAP</p>
-        <p className="text-sm text-stempel-muda">Pendaftaran dan monitoring KP</p>
+        {/* Aksen Kuning Tua ITS (#FDBB16) */}
+        <span className="mt-1.5 block h-1 w-10 rounded-full bg-its-kuning" aria-hidden="true" />
+        <p className="mt-2 text-sm text-stempel-muda">Pendaftaran dan monitoring KP</p>
       </div>
 
       {buka && (
@@ -68,7 +70,7 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
                   to={m.to}
                   onClick={onTutup}
                   aria-current={sedangAktif ? 'page' : undefined}
-                  className="group flex min-h-12 items-center gap-3 rounded-kontrol px-3.5 text-[16px] font-semibold transition-colors hover:bg-white/14 focus-visible:outline-white aria-[current=page]:bg-white aria-[current=page]:text-its-biru-tua md:min-h-10 md:text-[15px]"
+                  className="group flex min-h-12 items-center gap-3 rounded-kontrol px-3.5 text-[16px] font-semibold transition-colors hover:bg-white/14 focus-visible:outline-white aria-[current=page]:bg-white aria-[current=page]:text-its-biru-tua aria-[current=page]:shadow-[inset_4px_0_0_var(--color-its-kuning)] md:min-h-10 md:text-[15px]"
                 >
                   <Ikon
                     nama={m.ikon}

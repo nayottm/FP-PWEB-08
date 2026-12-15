@@ -60,12 +60,14 @@ export function LoginPage() {
           <p className="text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-white">
             SIKAP
           </p>
+          {/* Aksen Kuning Tua ITS (#FDBB16) di bawah nama aplikasi */}
+          <span className="mt-5 block h-1.5 w-20 rounded-full bg-its-kuning" aria-hidden="true" />
           <p className="mt-5 max-w-md text-lg leading-relaxed text-stempel-muda">
             Sistem Informasi Kerja Praktik ITS. Daftar ke mitra, pantau penempatan, dan isi logbook di satu tempat.
           </p>
         </div>
 
-        <p className="border-t border-white/25 pt-4 text-sm text-stempel-muda">Institut Teknologi Sepuluh Nopember</p>
+        <p className="border-t border-its-kuning/60 pt-4 text-sm text-stempel-muda">Institut Teknologi Sepuluh Nopember</p>
       </section>
 
       {/* Panel formulir putih dengan motif batik ITS abu-abu di sudut kanan atas dan kiri bawah.
