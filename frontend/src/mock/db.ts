@@ -19,12 +19,13 @@ export interface PendaftaranRow {
   pilihan: PilihanRow[]; logbook: Logbook[]; log: LogRow[]
 }
 
-interface Db { users: AuthUser[]; mitra: Mitra[]; pendaftaran: PendaftaranRow[] }
+interface Db { users: AuthUser[]; passwords: Record<string, string>; mitra: Mitra[]; pendaftaran: PendaftaranRow[] }
 
 // structuredClone: salinan baru, supaya perubahan tidak mengotori data JSON asli.
 function dataAwal(): Db {
   return structuredClone({
     users: usersJson as AuthUser[],
+    passwords: {},
     mitra: mitraJson as Mitra[],
     pendaftaran: pendaftaranJson as any as PendaftaranRow[],
   })

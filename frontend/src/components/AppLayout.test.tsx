@@ -39,9 +39,9 @@ describe('AppLayout (app shell)', () => {
     expect(namaMenu()).toEqual(['Pendaftaran saya', 'Daftar KP'])
   })
 
-  it('koordinator melihat Dashboard, Pendaftaran, Mitra', () => {
+  it('koordinator melihat Dashboard, Pendaftaran, Mitra, Pengguna', () => {
     bukaShell('KOORDINATOR')
-    expect(namaMenu()).toEqual(['Dashboard', 'Pendaftaran', 'Mitra'])
+    expect(namaMenu()).toEqual(['Dashboard', 'Pendaftaran', 'Mitra', 'Pengguna'])
   })
 
   it('dosen hanya melihat Mahasiswa bimbingan', () => {
