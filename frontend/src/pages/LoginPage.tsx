@@ -61,7 +61,7 @@ export function LoginPage() {
             SIKAP
           </p>
           {/* Aksen Kuning Tua ITS (#FDBB16) di bawah nama aplikasi */}
-          <span className="mt-5 block h-1.5 w-20 rounded-full bg-its-kuning" aria-hidden="true" />
+          <span className="mt-5 block h-1.5 w-44 rounded-full bg-its-kuning md:w-64" aria-hidden="true" />
           <p className="mt-5 max-w-md text-lg leading-relaxed text-stempel-muda">
             Sistem Informasi Kerja Praktik ITS. Daftar ke mitra, pantau penempatan, dan isi logbook di satu tempat.
           </p>

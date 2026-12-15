@@ -44,7 +44,7 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
         <ItsLogo putih className="h-auto w-full max-w-[180px]" />
         <p className="mt-5 text-xl font-extrabold tracking-tight text-white">SIKAP</p>
         {/* Aksen Kuning Tua ITS (#FDBB16) */}
-        <span className="mt-1.5 block h-1 w-10 rounded-full bg-its-kuning" aria-hidden="true" />
+        <span className="mt-1.5 block h-1 w-[70px] rounded-full bg-its-kuning" aria-hidden="true" />
         <p className="mt-2 text-sm text-stempel-muda">Pendaftaran dan monitoring KP</p>
       </div>
 
