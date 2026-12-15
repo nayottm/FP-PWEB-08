@@ -21,7 +21,7 @@ describe('routes', () => {
 
   it('/pendaftaran menampilkan halaman daftar', async () => {
     bukaHalaman('/pendaftaran')
-    expect(await screen.findByRole('heading', { name: 'Daftar Pendaftaran' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Daftar pendaftaran' })).toBeInTheDocument()
   })
 
   it('/pendaftaran/baru membuka formulir, bukan detail', async () => {
@@ -31,7 +31,7 @@ describe('routes', () => {
 
   it('/ diarahkan ke /pendaftaran', async () => {
     const router = bukaHalaman('/')
-    await screen.findByRole('heading', { name: 'Daftar Pendaftaran' })
+    await screen.findByRole('heading', { name: 'Daftar pendaftaran' })
     expect(router.state.location.pathname).toBe('/pendaftaran')
   })
 

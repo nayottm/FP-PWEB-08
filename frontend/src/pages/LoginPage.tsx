@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { ItsKeyGraphicMotif, ItsKeyGraphicPattern, ItsTechnoShield, ItsWordmark } from '../components/brand/ItsBrand'
+import { ItsKeyGraphicPattern, ItsLogo } from '../components/brand/ItsBrand'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { TOMBOL } from '../components/tombol'
 import { api } from '../lib/api'
@@ -38,91 +38,57 @@ export function LoginPage() {
     }
   }
 
-  const label = 'text-xs font-semibold uppercase tracking-[0.06em] text-redup'
+  const label = 'text-sm font-semibold text-tinta'
   const input =
     'h-11 w-full rounded-kontrol border border-batas bg-latar/50 px-3.5 text-base text-tinta transition-colors placeholder:text-redup/60 focus:border-its-biru focus:bg-permukaan'
 
   return (
     <div className="grid min-h-dvh bg-permukaan md:grid-cols-[1.22fr_1fr]">
-      {/* Panel Hero ITS: Biru Tua Lambang (#127BBE) + Key Graphic ITS + aksen Kuning Tua (#FDBB16) */}
-      <section className="relative flex flex-col justify-between gap-10 overflow-hidden bg-gradient-to-br from-its-biru via-its-biru to-[#0D639B] p-6 text-white md:p-12">
-        {/* Garis puncak Kuning Tua ITS */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-its-kuning" aria-hidden="true" />
-
-        {/* Pola Key Graphic ITS di separuh bawah (terinspirasi Booth Kreasi PDF halaman 42) */}
+      {/* Panel kiri: logo resmi ITS versi putih, nama aplikasi, satu kalimat fungsi */}
+      <section className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-gradient-to-b from-its-biru via-its-biru to-[#0F6CA8] p-6 text-white md:p-12">
+        {/* Motif batik ITS putih memenuhi panel biru (gradasi sama dengan sidebar). Paling tebal di sisi kanan yang kosong,
+            memudar ke kiri supaya logo dan tulisan tetap terbaca. */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] overflow-hidden [mask-image:linear-gradient(to_top,black_30%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_left,black_25%,rgba(0,0,0,0.35)_70%,rgba(0,0,0,0.15)_100%)]"
           aria-hidden="true"
         >
-          <ItsKeyGraphicPattern
-            varian="outline"
-            ukuran={74}
-            className="h-full w-full text-white opacity-[0.14]"
-          />
+          <ItsKeyGraphicPattern varian="outline" ukuran={92} className="h-full w-full text-white opacity-[0.2]" />
         </div>
+        <ItsLogo putih className="h-28 w-auto self-start md:h-40" />
 
-        {/* Dekorasi pendaran Biru Muda Lambang (#75BDE0) halus */}
-        <div
-          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-its-biru-muda/25 blur-3xl"
-          aria-hidden="true"
-        />
-
-        {/* Header Logo ITS Resmi (identitas umum ITS, monokrom putih di atas biru) */}
-        <div className="relative z-10 flex items-center gap-3.5">
-          <ItsTechnoShield varian="putih" className="h-12 w-auto" />
-          <div className="flex flex-col leading-none">
-            <ItsWordmark className="h-6 w-auto text-white" />
-            <span
-              className="mt-1.5 text-[11px] leading-tight tracking-[0.04em] text-white/95"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Institut Teknologi Sepuluh Nopember
-            </span>
-          </div>
-        </div>
-
-        {/* Judul Utama SIKAP */}
-        <div className="relative z-10 my-auto py-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.06em] uppercase backdrop-blur-xs">
-            <span className="size-2 rounded-full bg-its-kuning" aria-hidden="true" />
-            Sistem Informasi Kerja Praktik
-          </div>
-
-          <p className="mt-4 text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-white">
+        <div className="my-auto py-4">
+          <p className="text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-white">
             SIKAP
           </p>
-
-          <div className="mt-4 h-1 w-16 rounded-full bg-its-kuning" aria-hidden="true" />
-
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-stempel-muda">
-            Pendaftaran, penempatan mitra, dan monitoring kerja praktik dalam satu portal terpadu.
+          {/* Aksen Kuning Tua ITS (#FDBB16) di bawah nama aplikasi */}
+          <span className="mt-5 block h-1.5 w-44 rounded-full bg-its-kuning md:w-64" aria-hidden="true" />
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-stempel-muda">
+            Sistem Informasi Kerja Praktik ITS. Daftar ke mitra, pantau penempatan, dan isi logbook di satu tempat.
           </p>
         </div>
 
-        {/* 3 Tahap Alur Kerja Praktik */}
-        <ol className="relative z-10 grid grid-cols-3 border-t border-white/25 pt-4 text-xs font-semibold uppercase tracking-[0.06em]">
-          {['Daftar', 'Diterima', 'Berjalan'].map((tahap, i) => (
-            <li
-              key={tahap}
-              className="border-r border-white/20 pr-3 last:border-r-0 [&:not(:first-child)]:pl-3"
-            >
-              <span className="block font-mono text-sm font-bold text-its-kuning">0{i + 1}</span>
-              <span className="mt-0.5 block text-white/95">{tahap}</span>
-            </li>
-          ))}
-        </ol>
+        <p className="border-t border-its-kuning/60 pt-4 text-sm text-stempel-muda">Institut Teknologi Sepuluh Nopember</p>
       </section>
 
-      {/* Panel Formulir Putih Bersih */}
-      <main className="flex items-center justify-center bg-permukaan p-6 md:p-12">
+      {/* Panel formulir putih dengan motif batik ITS abu-abu di sudut kanan atas dan kiri bawah.
+          isolate + -z-10: motif di atas latar putih, tapi di belakang formulir. */}
+      <main className="relative isolate flex items-center justify-center overflow-hidden bg-permukaan p-6 md:p-12">
+        <div
+          className="pointer-events-none absolute top-0 right-0 -z-10 h-80 w-[min(32rem,100%)] [mask-image:radial-gradient(ellipse_at_top_right,black_5%,transparent_70%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
+        </div>
+        <div
+          className="pointer-events-none absolute bottom-0 left-0 -z-10 h-80 w-[min(32rem,100%)] [mask-image:radial-gradient(ellipse_at_bottom_left,black_5%,transparent_70%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.5]" />
+        </div>
         <div className="grid w-full max-w-sm gap-8">
           <div>
-            <div className="inline-flex items-center gap-2 text-its-biru">
-              <ItsKeyGraphicMotif varian="outline" className="size-5" />
-              <p className="text-xs font-bold uppercase tracking-[0.08em]">Masuk Portal</p>
-            </div>
-            <h1 className="mt-2 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
-              Selamat datang
+            <h1 className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
+              Masuk ke SIKAP
             </h1>
             <p className="mt-1.5 text-sm text-redup">
               Masuk menggunakan akun terdaftar untuk mengakses layanan Kerja Praktik ITS.
@@ -159,13 +125,13 @@ export function LoginPage() {
             <ErrorAlert error={error} />
 
             <button type="submit" disabled={memproses} className={`${TOMBOL.utama} mt-1 w-full`}>
-              {memproses ? 'Memproses…' : 'Masuk →'}
+              {memproses ? 'Memproses…' : 'Masuk'}
             </button>
           </form>
 
           {/* Akun contoh hanya tampil selama mock aktif. Password semua akun mock: "password". */}
           {import.meta.env.VITE_USE_MOCK === 'true' && (
-            <div className="rounded-panel border border-garis bg-latar/80 p-4">
+            <div className="border-t border-garis pt-4">
               <DevRoleSwitcher />
             </div>
           )}

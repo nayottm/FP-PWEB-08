@@ -11,7 +11,7 @@ export function Pengguna({ user, onKeluar, diSidebar = false }: {
 }) {
   const avatar = diSidebar
     ? 'bg-white text-its-biru-tua ring-2 ring-its-kuning/80'
-    : 'bg-its-biru text-white ring-2 ring-its-biru-muda/40'
+    : 'bg-its-biru text-white ring-2 ring-its-kuning/80'
   const nama = diSidebar ? 'text-white' : 'text-tinta'
   const peran = diSidebar ? 'text-stempel-muda' : 'text-redup'
   const tombol = diSidebar

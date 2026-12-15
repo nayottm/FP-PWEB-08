@@ -18,9 +18,7 @@ export function MitraFormPage({ mode }: { mode: 'baru' | 'ubah' }) {
   if (mode === 'ubah' && error) return <ErrorAlert error={error} onRetry={reload} />
   if (mode === 'ubah' && (isLoading || !data)) {
     return (
-      <div className="rounded-panel border border-garis bg-permukaan p-8 text-center text-redup motion-safe:animate-pulse">
-        Memuat mitra…
-      </div>
+      <p className="py-8 text-center text-redup motion-safe:animate-pulse">Memuat mitra…</p>
     )
   }
 
@@ -57,16 +55,16 @@ function FormMitra({ awal }: { awal: Mitra | null }) {
 
   return (
     <div className="grid max-w-2xl gap-6">
-      <header className="border-b border-garis pb-5">
+      <header>
         <Link to={PATHS.mitraList} className="inline-flex items-center gap-1 text-sm font-semibold text-its-biru hover:text-its-biru-tua hover:underline">
-          ← Daftar mitra
+          Kembali ke daftar mitra
         </Link>
         <h1 className="mt-2.5 text-3xl leading-tight font-extrabold tracking-[-0.02em] text-its-biru-tua md:text-4xl">
           {awal ? `Ubah ${awal.nama}` : 'Mitra baru'}
         </h1>
         {awal && (
-          <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-its-biru-pucat px-3 py-1 font-mono text-xs font-semibold text-its-biru-tua tabular-nums">
-            {awal.kuota - awal.sisaKuota} mahasiswa sudah diterima · sisa kuota {awal.sisaKuota}
+          <p className="mt-2 text-redup tabular-nums">
+            {awal.kuota - awal.sisaKuota} mahasiswa sudah diterima, sisa kuota {awal.sisaKuota}
           </p>
         )}
       </header>
@@ -126,7 +124,7 @@ function FormMitra({ awal }: { awal: Mitra | null }) {
 function Field({ label, pesan, children }: { label: string; pesan?: string; children: ReactElement }) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-xs font-semibold uppercase tracking-[0.06em] text-redup">{label}</span>
+      <span className="text-sm font-semibold text-tinta">{label}</span>
       {children}
       {pesan && <span className="text-sm font-semibold text-bahaya">{pesan}</span>}
     </label>

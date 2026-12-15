@@ -28,7 +28,7 @@ export function verifikasi(id: number, user: AuthUser): PendaftaranDetail {
 export function tolak(id: number, body: AlasanInput, user: AuthUser): PendaftaranDetail {
   const p = ambilUntukAksi(id, user, 'DIAJUKAN')
   p.pilihan.forEach((x) => { x.status = 'GUGUR' })
-  catatLog(p, 'TOLAK', 'DITOLAK', user, body?.keterangan || null)
+  catatLog(p, 'TOLAK_BERKAS', 'DITOLAK', user, body?.keterangan || null)
   return toDetail(p)
 }
 
@@ -59,7 +59,7 @@ export function tolakMitra(id: number, body: TolakMitraInput, user: AuthUser): P
   pilihan.status = 'DITOLAK'
   const semuaDitolak = p.pilihan.every((x) => x.status === 'DITOLAK')
   const keterangan = body.keterangan || `Ditolak ${cariMitra(pilihan.mitraId)!.nama}`
-  catatLog(p, 'TOLAK_MITRA', semuaDitolak ? 'DITOLAK' : 'DIVERIFIKASI', user, keterangan)
+  catatLog(p, semuaDitolak ? 'TOLAK_SEMUA' : 'TOLAK_MITRA', semuaDitolak ? 'DITOLAK' : 'DIVERIFIKASI', user, keterangan)
   return toDetail(p)
 }
 

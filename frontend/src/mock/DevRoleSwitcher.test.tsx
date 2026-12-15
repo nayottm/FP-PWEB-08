@@ -31,7 +31,7 @@ describe('DevRoleSwitcher', () => {
   it('mock aktif → pilih akun menyimpan sesi dan pindah ke /pendaftaran', async () => {
     vi.stubEnv('VITE_USE_MOCK', 'true')
     const router = tampilkan()
-    await userEvent.selectOptions(screen.getByRole('combobox'), 'Budi Santoso · MAHASISWA')
+    await userEvent.selectOptions(screen.getByRole('combobox'), 'Budi Santoso (Mahasiswa)')
     expect(getAuth()?.user.nama).toBe('Budi Santoso')
     expect(router.state.location.pathname).toBe('/pendaftaran')
   })
