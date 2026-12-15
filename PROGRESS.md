@@ -29,7 +29,7 @@
 - [ ] Konfirmasi anggota kelompok (4 orang) dan bagi peran A/B/C/D
 - [ ] Buat 2 repo GitHub: `sikap-backend` dan `sikap-frontend`, tambahkan semua anggota sebagai kolaborator
 - [ ] Sepakati aturan kerja: branch per fitur, pull request, siapa yang me-review
-- [ ] Siapkan database: PostgreSQL lokal atau Neon, bagikan cara isi `DATABASE_URL` (jangan commit `.env`)
+- [ ] Siapkan database: PostgreSQL di Neon, bagikan cara isi `DATABASE_URL` (jangan commit `.env`)
 - [ ] Tiap anggota bisa clone, install, dan menjalankan kedua repo di laptopnya sendiri
 
 ## Fase 1 — Analisis masalah *(25 poin)*
@@ -127,7 +127,7 @@ Rekam bukti (screenshot / GIF / log request) untuk setiap skenario:
 - [ ] Analisis singkat (dari Fase 1)
 - [ ] Alur status + tabel aksi per status
 - [ ] ERD
-- [ ] Cara menjalankan: prasyarat, `.env.example`, migrate, seed, run backend & frontend, akun demo
+- [ ] Cara menjalankan: prasyarat, `.env.example` (Neon), migrate deploy, seed, run backend & frontend, akun demo
 - [ ] Kontribusi setiap anggota (selaras dengan riwayat commit)
 - [ ] Tangkapan layar semua halaman utama
 - [ ] Bukti 6 skenario uji

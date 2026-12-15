@@ -16,18 +16,19 @@
 
 ## A — Abhista Athallah Dyfan · Database & API data
 
-**Database (ketentuan 2)**
+**Database (ketentuan 2 — Neon PostgreSQL)**
+- Setup database PostgreSQL di Neon dan konfigurasi `DATABASE_URL` (`.env.example`)
 - `schema.prisma`: 6 tabel (User, Mitra, Pendaftaran, PilihanMitra, Logbook, LogAktivitas) + 4 enum
-- Migrasi `init` dan `guard_aturan` (CHECK kuota, partial unique index)
+- Migrasi `init` dan `guard_aturan` (CHECK kuota, partial unique index) ke Neon
 - `seed.js`: 14 akun, 6 mitra (termasuk kuota 1 dan 0), 25 pendaftaran di semua status, logbook dan log aktivitas yang konsisten
 - Gambar ERD untuk README
 
 **Backend**
-- Setup awal Express: struktur folder, CORS, koneksi Prisma, middleware error seragam `{ message, errors }`
+- Setup awal Express: struktur folder, CORS, koneksi Prisma ke Neon, middleware error seragam `{ message, errors }`
 - `GET/POST/PUT/DELETE /mitra`, `GET /mitra/options`
 - `GET /dashboard/ringkasan?mitraId=&bidang=`: semua angka dari query agregat database
 
-**Selesai bila:** semua anggota bisa `migrate` + `seed` di laptopnya, dan endpoint mitra & dashboard bisa dicoba lewat Postman/Thunder Client.
+**Selesai bila:** semua anggota bisa menyambungkan `.env` ke Neon lalu menjalankan `migrate deploy` + `seed`, dan endpoint mitra & dashboard bisa dicoba lewat Postman/Thunder Client.
 
 ## B — Ahmad Nayottama Juliansyah · Pendaftaran, aturan bisnis, transaksi
 
@@ -90,7 +91,7 @@
 ## Urutan kerja dan ketergantungan
 
 1. **Hari pertama, bersama:** sepakati kontrak API (nama endpoint, bentuk request/response, kode error) supaya frontend bisa mulai tanpa menunggu backend jadi.
-2. **A lebih dulu:** schema + seed dibutuhkan B untuk endpoint, dan dibutuhkan C/D untuk data asli.
+2. **A lebih dulu:** database Neon + schema + seed dibutuhkan B untuk endpoint, dan dibutuhkan C/D untuk data asli.
 3. **C dan D** sambil menunggu bisa memakai data contoh (mock) yang bentuknya sama dengan kontrak API, lalu mengganti ke API asli awal minggu 15.
 4. **B** mengerjakan endpoint daftar dan detail lebih dulu (dipakai C), baru aksi status dan transaksi.
 

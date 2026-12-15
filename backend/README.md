@@ -5,7 +5,7 @@ Bagian A (Abhista) membuat database, fondasi server, mitra, dan dashboard. Bagia
 
 | Hal | Isi |
 |---|---|
-| Teknologi | Node.js 20.19+ (ESM), Express 5, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL 16, JWT, bcryptjs |
+| Teknologi | Node.js 20.19+ (ESM), Express 5, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL (Neon), JWT, bcryptjs |
 | Alamat | `http://localhost:3000` |
 | Daftar endpoint | [`../docs/KONTRAK-API.md`](../docs/KONTRAK-API.md) |
 | Arsitektur dan aturan | [`../docs/ARSITEKTUR.md`](../docs/ARSITEKTUR.md) |
@@ -15,21 +15,18 @@ Bagian A (Abhista) membuat database, fondasi server, mitra, dan dashboard. Bagia
 | Alat | Untuk |
 |---|---|
 | Node.js 20.19+, 22.12+, atau 24+ (syarat Prisma 7) | Menjalankan server |
-| Docker Desktop | PostgreSQL lokal lewat `docker-compose.yml` |
+| Database PostgreSQL di Neon | Penyimpanan data (connection string tanpa `-pooler` + `?sslmode=require`) |
 | Thunder Client / Postman (opsional) | Mencoba endpoint |
-
-Tanpa Docker bisa memakai PostgreSQL lain (misalnya Neon). Ganti `DATABASE_URL` di `.env`; untuk Neon pakai alamat tanpa `-pooler` dan tambahkan `?sslmode=require`.
 
 ## Menjalankan pertama kali
 
 Semua perintah dijalankan di folder `backend`.
 
 ```bash
-cp .env.example .env          # lalu ganti JWT_SECRET dengan teks acak yang panjang
-docker compose up -d          # PostgreSQL di localhost:5432 (container sikap-db)
+cp .env.example .env          # isi DATABASE_URL Neon (tanpa "-pooler") & ganti JWT_SECRET
 npm install
 npm run db:generate           # membuat Prisma Client
-npm run db:migrate            # membuat tabel dari 2 migrasi
+npm run db:deploy             # menerapkan 2 migrasi ke database Neon
 npm run db:seed               # mengisi data contoh (aman diulang)
 npm run dev                   # server + restart otomatis saat file berubah
 ```
@@ -40,7 +37,7 @@ Cek: <http://localhost:3000/health> menjawab `{"status":"ok"}`.
 
 | Variabel | Contoh | Fungsi |
 |---|---|---|
-| `DATABASE_URL` | `postgresql://sikap:sikap@localhost:5432/sikap?schema=public` | Alamat database (cocok dengan `docker-compose.yml`) |
+| `DATABASE_URL` | `postgresql://USER:PASSWORD@HOST.neon.tech/neondb?sslmode=require` | Alamat database Neon (tanpa `-pooler`) |
 | `JWT_SECRET` | teks acak panjang | Kunci tanda tangan token. Jangan di-commit |
 | `JWT_EXPIRES_IN` | `8h` | Lama token berlaku |
 | `PORT` | `3000` | Port server |
@@ -64,7 +61,6 @@ Cek: <http://localhost:3000/health> menjawab `{"status":"ok"}`.
 
 ```
 backend/
-  docker-compose.yml          PostgreSQL 16 lokal
   prisma.config.ts            alamat database, folder migrasi, perintah seed (gaya Prisma 7)
   prisma/
     schema.prisma             6 tabel + 4 enum
@@ -96,7 +92,7 @@ backend/
 
 | Bagian | File |
 |---|---|
-| A | `prisma/*`, `docker-compose.yml`, `src/app.js`, `src/server.js`, `src/config.js`, `src/middleware/*`, `src/lib/{filters,httpError,jwt,parse,prisma}.js`, mitra, dashboard, `tests/api.test.js` |
+| A | `prisma/*`, `src/app.js`, `src/server.js`, `src/config.js`, `src/middleware/*`, `src/lib/{filters,httpError,jwt,parse,prisma}.js`, mitra, dashboard, `tests/api.test.js` |
 | B | `src/lib/transisi.js`, auth, dosen, pendaftaran, aksi, logbook (routes, validators, services), `tests/pendaftaran.test.js` |
 
 ## Database
@@ -181,9 +177,9 @@ Uji manual: `npm run token -- koordinator@sikap.test`, tempel di Thunder Client 
 
 | Gejala | Penyebab | Solusi |
 |---|---|---|
-| `Can't reach database server at localhost:5432` | Container belum jalan | `docker compose up -d`, cek `docker ps` |
+| `Can't reach database server` (`P1001`) | Koneksi internet bermasalah atau `DATABASE_URL` Neon salah | Cek internet, pastikan `DATABASE_URL` di `.env` benar dan berakhiran `?sslmode=require` |
 | `@prisma/client did not initialize yet` | Prisma Client belum dibuat | `npm run db:generate` |
 | Frontend kena error CORS | Alamat frontend tidak ada di `CORS_ORIGIN` | Tambahkan, pisahkan dengan koma, restart server |
 | Semua request 401 setelah ganti `.env` | `JWT_SECRET` berubah, token lama tidak berlaku | Login ulang |
-| Port 5432 sudah dipakai | Ada PostgreSQL lain di laptop | Matikan yang lain, atau ganti port di `docker-compose.yml` dan `DATABASE_URL` |
+| `prisma migrate` / `seed` gagal di Neon | Connection string masih memakai `-pooler` | Di Neon Console matikan *Pooled connection* (pakai URL tanpa `-pooler`) |
 | `npm test` mengubah data yang sedang didemokan | Tes menjalankan seed | Jalankan `npm run db:seed` lagi sebelum demo |

@@ -41,15 +41,15 @@ flowchart LR
 
 ## Menjalankan aplikasi lengkap
 
-**Prasyarat:** Node.js 20.19+ / 22.12+ / 24+, Docker Desktop (untuk PostgreSQL), Git.
+**Prasyarat:** Node.js 20.19+ / 22.12+ / 24+, database PostgreSQL di Neon, Git.
 
 ```bash
 # 1. Backend (terminal pertama)
 cd backend
-cp .env.example .env          # lalu isi JWT_SECRET dengan teks acak
-docker compose up -d
+cp .env.example .env          # isi DATABASE_URL Neon (tanpa "-pooler") & ganti JWT_SECRET
 npm install
-npx prisma migrate dev
+npx prisma generate
+npx prisma migrate deploy
 npx prisma db seed
 npm run dev                   # http://localhost:3000
 
@@ -90,8 +90,8 @@ Mahasiswa mana cocok untuk skenario mana ada di [`backend/README.md`](backend/RE
 ## Bagian A — Database dan API Data
 
 **Penanggung jawab:** Abhista Athallah Dyfan (5027251006)
-**Teknologi:** Node.js (ESM) · Express 5 · Prisma 7 · PostgreSQL 16 · JWT
-**Selesai bila:** semua anggota bisa `migrate` + `seed` di laptopnya, dan endpoint mitra serta dashboard bisa dicoba lewat Thunder Client/Postman.
+**Teknologi:** Node.js (ESM) · Express 5 · Prisma 7 · PostgreSQL (Neon) · JWT
+**Selesai bila:** semua anggota bisa menyambungkan backend ke database Neon (`migrate deploy` + `seed`) di laptopnya, dan endpoint mitra serta dashboard bisa dicoba lewat Thunder Client/Postman.
 Hasilnya: kedua kondisi itu terpenuhi dan 13 tes otomatis lulus (lihat [Bukti pengujian](#bukti-pengujian)).
 
 ### Alur pengerjaan
@@ -100,7 +100,7 @@ Dikerjakan berurutan dari bawah ke atas: database dulu, lalu fondasi server, lal
 
 | Tahap | Pekerjaan | File utama | Hasil |
 |---|---|---|---|
-| **1. Persiapan** | Folder `backend`, `package.json`, dependensi, PostgreSQL lewat Docker, `.env` | `package.json`, `docker-compose.yml`, `.env.example`, `prisma.config.ts` | Database kosong siap dipakai |
+| **1. Persiapan** | Folder `backend`, `package.json`, dependensi, database PostgreSQL di Neon, `.env` | `package.json`, `.env.example`, `prisma.config.ts` | Database Neon siap dipakai |
 | **2. Skema** | 6 tabel + 4 enum beserta relasinya | `prisma/schema.prisma` | Model data sesuai brief §5 |
 | **3. Migrasi** | `init` membuat tabel; `guard_aturan` menambah CHECK dan partial unique index | `prisma/migrations/*` | Database menolak data yang melanggar anti-tujuan, walau kode backend punya bug |
 | **4. Seed** | 14 akun, 6 mitra (kuota 1 dan 0), 25 pendaftaran di semua status, logbook, log aktivitas | `prisma/seed.js` | Data siap untuk skenario uji 1–6 |
@@ -115,11 +115,10 @@ Dikerjakan berurutan dari bawah ke atas: database dulu, lalu fondasi server, lal
 
 ```bash
 cd backend
-cp .env.example .env          # lalu ganti JWT_SECRET
-docker compose up -d          # PostgreSQL di localhost:5432
+cp .env.example .env          # isi DATABASE_URL Neon (tanpa "-pooler") & ganti JWT_SECRET
 npm install
 npx prisma generate
-npx prisma migrate dev        # membuat tabel dari 2 migrasi
+npx prisma migrate deploy     # menerapkan 2 migrasi ke database Neon
 npx prisma db seed            # mengisi data contoh (aman diulang)
 npm run dev                   # http://localhost:3000
 ```

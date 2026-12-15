@@ -8,7 +8,7 @@ Untuk daftar endpoint lengkap lihat [`KONTRAK-API.md`](KONTRAK-API.md). Untuk ca
 ```mermaid
 flowchart LR
     B["Browser<br/>React SPA (Vite)"] -- "JSON + Bearer token" --> E["Express 5<br/>REST API :3000"]
-    E -- "Prisma Client" --> D[("PostgreSQL 16<br/>Docker :5432")]
+    E -- "Prisma Client" --> D[("PostgreSQL<br/>Neon")]
     B -. "VITE_USE_MOCK=true" .-> M["Mock API<br/>src/mock (tanpa server)"]
 ```
 
@@ -16,7 +16,7 @@ flowchart LR
 |---|---|---|---|
 | Tampilan | React 19, React Router 8, Tailwind 4, TypeScript | `frontend/` | C (pendaftaran), D (login, dashboard, mitra, logbook) |
 | API | Node.js (ESM), Express 5, JWT, bcryptjs | `backend/src/` | A (fondasi, mitra, dashboard), B (pendaftaran, aksi, logbook) |
-| Data | Prisma 7 + adapter `pg`, PostgreSQL 16 | `backend/prisma/` | A |
+| Data | Prisma 7 + adapter `pg`, PostgreSQL (Neon) | `backend/prisma/` | A |
 
 Analogi singkat: frontend itu loket, backend itu petugas yang memeriksa aturan, database itu lemari arsip yang punya kunci sendiri. Walau petugas lalai, lemari tetap menolak arsip yang salah.
 

@@ -81,8 +81,8 @@ Kalau gagal (misalnya 409 karena koordinator lain sudah menekan lebih dulu), `ja
 cd frontend && npm install && npm run dev          # .env: VITE_USE_MOCK=true
 
 # Dengan backend asli
-cd backend && docker compose up -d                 # PostgreSQL di port 5432
-cp .env.example .env                               # isi JWT_SECRET sendiri
+cd backend
+cp .env.example .env                               # isi DATABASE_URL Neon (tanpa "-pooler") & JWT_SECRET
 npm install && npx prisma generate && npx prisma migrate deploy && npx prisma db seed
 npm run dev                                        # http://localhost:3000
 cd ../frontend                                     # .env: VITE_USE_MOCK=false, VITE_API_URL=http://localhost:3000
