@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { PATHS } from '../paths'
-import { ItsLogo } from './brand/ItsBrand'
+import { ItsKeyGraphicPattern, ItsLogo } from './brand/ItsBrand'
 import { Ikon } from './shell/Ikon'
 import { inisial, MENU_PER_ROLE, menuAktif } from './shell/menu'
 import { Pengguna } from './shell/Pengguna'
@@ -64,7 +64,22 @@ export function AppLayout() {
         />
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative flex min-w-0 flex-1 flex-col">
+        {/* Motif batik ITS abu-abu tipis di latar: sudut kanan atas (ikut tergulir) dan sudut kiri bawah
+            (diam, menyambung dengan motif di bawah sidebar). Keduanya memudar ke tengah. */}
+        <div
+          className="pointer-events-none absolute top-0 right-0 h-80 w-[min(36rem,80%)] overflow-hidden [mask-image:radial-gradient(ellipse_at_top_right,black_5%,transparent_70%)]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.28]" />
+        </div>
+        <div
+          className="pointer-events-none fixed bottom-0 left-0 h-60 w-[min(30rem,70%)] overflow-hidden [mask-image:radial-gradient(ellipse_at_bottom_left,black_5%,transparent_70%)] md:left-[264px]"
+          aria-hidden="true"
+        >
+          <ItsKeyGraphicPattern varian="outline" ukuran={62} className="h-full w-full text-batas opacity-[0.28]" />
+        </div>
+
         <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-garis bg-permukaan/95 px-4 py-3 shadow-[0_1px_3px_rgba(18,123,190,0.06)] backdrop-blur-sm md:px-8 md:py-3.5">
           <button
             ref={hamburgerRef}
@@ -99,7 +114,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-10 md:px-8 md:pt-8 md:pb-12">
+        <main className="relative mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-10 md:px-8 md:pt-8 md:pb-12">
           <Outlet />
         </main>
       </div>
