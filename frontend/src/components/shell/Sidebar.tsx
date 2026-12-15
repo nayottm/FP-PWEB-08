@@ -35,7 +35,7 @@ export function Sidebar({ items, aktif, buka, onTutup, user, onKeluar }: Sidebar
 
       {/* Logo resmi ITS versi putih (dari file asli), lalu nama aplikasi */}
       <div className="relative pr-12 md:pr-0">
-        <ItsLogo putih className="h-auto w-full max-w-[220px]" />
+        <ItsLogo putih className="h-auto w-full max-w-[180px]" />
         <p className="mt-5 text-xl font-extrabold tracking-tight text-white">SIKAP</p>
         <p className="text-sm text-stempel-muda">Pendaftaran dan monitoring KP</p>
       </div>
