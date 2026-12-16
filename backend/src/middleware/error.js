@@ -4,6 +4,7 @@ import { HttpError } from '../lib/httpError.js'
 // Format error seragam untuk SEMUA endpoint (brief §7):  { message, errors: { field: pesan } }
 // Status: 400 validasi, 401 belum login, 403 peran, 404 tidak ada, 409 aturan bisnis, 500 bug server.
 
+// Route tidak ditemukan → teruskan sebagai HttpError 404 agar format JSON tetap seragam.
 export function notFoundHandler(req, _res, next) {
     next(new HttpError(404, `Endpoint ${req.method} ${req.path} tidak ada`))
 }
@@ -16,6 +17,7 @@ export function errorHandler(err, _req, res, _next) {
     res.status(status).json({ message, errors })
 }
 
+// Ubah berbagai jenis error (HttpError, JSON rusak, error constraint Prisma/PostgreSQL) menjadi status HTTP yang tepat.
 function terjemahkan(err) {
     if (err instanceof HttpError) return { status: err.status, message: err.message, errors: err.errors }
 

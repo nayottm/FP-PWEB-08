@@ -4,7 +4,7 @@ import { forbidden, unauthorized } from '../lib/httpError.js'
 /** Wajib login. Mengisi req.user = { id, role }. Token salah/kedaluwarsa → 401 (frontend otomatis logout). */
 export function authenticate(req, _res, next) {
     const header = req.headers.authorization ?? ''
-    const [skema, token] = header.split(' ')
+    const [skema, token] = header.split(' ') // Format wajib: "Bearer <token>"
     if (skema !== 'Bearer' || !token) return next(unauthorized())
     try {
         req.user = verifyToken(token)

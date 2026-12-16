@@ -31,6 +31,7 @@ export async function opsiMitra({ tersedia }) {
     })
 }
 
+/** Ambil 1 mitra berdasarkan id; lempar 404 jika tidak ditemukan. */
 export async function ambilMitra(id) {
     const mitra = await prisma.mitra.findUnique({ where: { id }, select: PILIHAN_MITRA })
     if (!mitra) throw notFound(TIDAK_ADA)

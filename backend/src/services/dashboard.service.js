@@ -70,11 +70,12 @@ export async function ringkasan({ mitraId, bidang }) {
         { isolationLevel: 'RepeatableRead' },
     )
 
-    // Semua status selalu ada di jawaban (0 bila kosong) supaya frontend tidak perlu mengecek undefined.
+    // Ubah hasil groupBy menjadi object lengkap 7 status (nilai 0 bila kosong) supaya frontend aman.
     const perStatus = Object.fromEntries(STATUS.map((s) => [s, 0]))
     for (const r of perStatusRows) perStatus[r.status] = r._count._all
     const total = Object.values(perStatus).reduce((a, b) => a + b, 0)
 
+    // Hitung jumlah hari sejak logbook terakhir (atau tanggal mulai jika belum pernah kirim logbook), lalu urutkan terlama.
     const logbookTertinggal = kandidatTertinggal
         .map((p) => {
             const terakhir = p.logbook[0]?.createdAt ?? p.tglMulai
